@@ -40,7 +40,7 @@ keys, cookies, or user data.
 
 ## Recent local gate results
 
-On 22 December 2026 `FCU_BROWSER_CHANNEL=chrome npm run validate` passed on `main` after `v0.3.0`: 227/227 tests, type checks, builds, history scan (311 worktree files, 1,918 blobs) and `npm audit` with zero vulnerabilities, on macOS `26.6`, Node `26.15.1` and Chrome `159.0.8154.113`. The `v0.3.0` tree passed the same gate with 226/226 tests.
+On 22 December 2026 `FCU_BROWSER_CHANNEL=chrome npm run validate` passed on `main` after the new identity and film: 227/227 tests, type checks, builds, history scan (325 worktree files, 2,029 blobs) and `npm audit` with zero vulnerabilities, on macOS `26.6`, Node `26.15.1` and Chrome `159.0.8154.113`. The `v0.3.0` tree passed the same gate with 226/226 tests.
 
 The v0.2.23 release-candidate tree, committed as `dc8416b0e332a38a09589093f09403b130c5c437`, passed `FCU_BROWSER_CHANNEL=chrome npm run validate` on 27 September 2026: 196/196 tests in 231.60 seconds, TypeScript checks, lab and package builds, history scan (286 worktree files, 288 historical paths, 1,719 blobs), and `npm audit` with zero vulnerabilities. Environment: macOS `26.6`, Apple Silicon, Node `25.9.0`, npm `11.12.1`, and system Chrome `154.0.8037.57`. No live model-provider request was made. The history pattern scan is not a complete security audit.
 
