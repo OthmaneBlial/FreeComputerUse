@@ -1,0 +1,46 @@
+[
+ {
+  "id": "s01",
+  "text": "Your AI agent just paid to click the same button. Again."
+ },
+ {
+  "id": "s02",
+  "text": "Many browser agents ask a model what to do on every run, even for a task they finished yesterday."
+ },
+ {
+  "id": "s03",
+  "text": "FreeComputerUse learns it once. Press Teach me, do the task, and save it."
+ },
+ {
+  "id": "s04",
+  "text": "Next time, just ask, in your own words. Even in French."
+ },
+ {
+  "id": "s05",
+  "text": "It finds the procedure, reads the app and the file from your sentence, and asks only for what's missing."
+ },
+ {
+  "id": "s06",
+  "text": "Then every step replays on your machine, with zero model calls."
+ },
+ {
+  "id": "s07",
+  "text": "And when a button changes? The model repairs that one step, and the fix is saved for next time."
+ },
+ {
+  "id": "s08",
+  "text": "Nothing is sent without you. Before it publishes, it stops, and waits for your approval."
+ },
+ {
+  "id": "s09",
+  "text": "Run it from the dashboard, from Claude Code over MCP, or export it to Playwright."
+ },
+ {
+  "id": "s10",
+  "text": "It's free and open source, and the demo needs no API key. Teach it once. Replay it without the model."
+ },
+ {
+  "id": "v10",
+  "text": "Free and open source. Try the demo, no API key."
+ }
+]

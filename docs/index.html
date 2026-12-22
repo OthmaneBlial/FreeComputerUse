@@ -13,8 +13,8 @@
   <meta property="og:image" content="https://othmaneblial.github.io/FreeComputerUse/social-preview.png">
   <meta property="og:image:alt" content="FreeComputerUse: teach it once, replay it without the model, approve what matters.">
   <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="FreeComputerUse — Teach it once. Replay it without the model.">
   <meta name="twitter:description" content="A local browser agent you can teach. Saved procedures replay with zero model calls and still ask before every sensitive step.">
@@ -52,10 +52,10 @@
         <h1 id="hero-title">Teach it once.<br><em>Replay it without the model.</em></h1>
         <p class="hero-lead">FreeComputerUse is a browser agent that runs Playwright on your computer. Give it a goal with the model you choose, or show it a task once. It saves the steps as a procedure, replays them locally, calls the model only to repair what changed, and asks you before anything is submitted.</p>
         <div class="hero-buttons">
-          <a class="button-primary" href="#watch">Watch a real run <span aria-hidden="true">↓</span></a>
-          <a class="button-quiet" href="https://github.com/OthmaneBlial/FreeComputerUse#quick-start">Read the quick start <span aria-hidden="true">↗</span></a>
+          <a class="button-primary" href="#watch">Watch the film <span aria-hidden="true">↓</span></a>
+          <a class="button-quiet" href="https://github.com/OthmaneBlial/FreeComputerUse#install">Read the quick start <span aria-hidden="true">↗</span></a>
         </div>
-        <p class="hero-caption"><a href="https://github.com/OthmaneBlial/FreeComputerUse/blob/main/docs/TEACH.md"><strong>ON MAIN · NOT YET IN NPM V0.2.23</strong> Procedures, teach mode and smart replay run from source.</a></p>
+        <p class="hero-caption"><a href="#start"><strong>TRY IT WITHOUT A KEY</strong> The demo replays a procedure on a simulator that runs on your computer.</a></p>
       </div>
 
       <div class="run-card" aria-label="Illustration of a saved procedure found from a French request">
@@ -80,23 +80,23 @@
 
     <section class="film-section" id="watch" aria-labelledby="film-title">
       <div class="film-heading">
-        <div><p class="eyebrow">ONE UNCUT DASHBOARD SESSION · REAL TIME</p><h2 id="film-title">Write it once.<br><em>Ask for it in French.</em></h2><p>The steps of a Google Play release are written once, with English and French labels. A request in other words finds them, fills in the values and replays them on the local Play Console simulator, with zero model calls.</p></div>
+        <div><p class="eyebrow">65 SECONDS · REAL DASHBOARD RECORDING · ENGLISH VOICE AND CAPTIONS</p><h2 id="film-title">Teach it once.<br><em>Then just ask.</em></h2><p>One real session on the local Play Console simulator: record the task, ask for it in French, replay it, then let the site rename a button and repair that one step.</p></div>
         <span class="film-index">MODEL CALLS<br><b>0</b></span>
       </div>
       <div class="film-layout">
         <div class="video-frame">
-          <div class="video-label"><span><i></i> RECORDED DASHBOARD SESSION</span><span>APPROVALS SHOWN</span></div>
-          <video controls playsinline preload="metadata" poster="lab/media/procedure-poster.jpg" aria-label="FreeComputerUse saving a Play release procedure and replaying it from a French request">
-            <source src="lab/media/procedure-demo.mp4" type="video/mp4">
-            Your browser does not support this video. <a href="lab/media/procedure-demo.mp4">Open the recording</a>.
+          <div class="video-label"><span><i></i> THE FILM</span><span>SPEED-UPS ARE LABELLED</span></div>
+          <video controls playsinline preload="metadata" poster="media/film-poster.jpg" aria-label="FreeComputerUse learns a release task, replays it from a French request and repairs one renamed button">
+            <source src="media/freecomputeruse-film.mp4" type="video/mp4">
+            Your browser does not support this video. <a href="media/freecomputeruse-film.mp4">Open the film</a>.
           </video>
-          <div class="video-caption"><span>11 browser actions · 0 model calls · 3 approvals · checked in the simulator's state</span><a href="lab/media/procedure-demo.mp4">Open full recording ↗</a></div>
+          <div class="video-caption"><span>Every number on screen comes from the recorded run.</span><a href="https://github.com/OthmaneBlial/FreeComputerUse/blob/main/scripts/capture-launch-video.ts">How it was recorded ↗</a></div>
         </div>
-        <aside class="film-facts" aria-label="Recording details">
-          <div><span>01 / TEACH</span><b>Steps in plain words</b><p>Thirteen written lines, each with its French label after a <code>|</code>, and four named values.</p></div>
-          <div><span>02 / ASK</span><b>A request in French</b><p>It finds the procedure, reads the app, version and bundle, and asks only for the notes.</p></div>
-          <div><span>03 / APPROVE</span><b>Three decisions</b><p>The site once, then Save and publish and Send changes for review.</p></div>
-          <a href="https://github.com/OthmaneBlial/FreeComputerUse/blob/main/docs/GOOGLE_PLAY.md">Try it on the simulator <span aria-hidden="true">↗</span></a>
+        <aside class="film-facts" aria-label="Recorded results">
+          <div><span>01 / REPLAY</span><b>0 model calls</b><p>The French request ran 9 browser actions and stopped 3 times for approval.</p></div>
+          <div><span>02 / REPAIR</span><b>1 step repaired</b><p>After the button was renamed, the run used 2 model calls and saved version 2.</p></div>
+          <div><span>03 / NEXT RUN</span><b>0 again</b><p>The saved fix worked on the following run, with no model call.</p></div>
+          <a href="lab/media/procedure-demo.mp4">Watch an uncut session in real time <span aria-hidden="true">↗</span></a>
         </aside>
       </div>
       <div class="film-more">
@@ -126,7 +126,7 @@
         <article><span>03 / SMART REPLAY</span><h3>Replay, repair one step</h3><p>Saved alternatives are tried first. If a button was renamed, the model repairs that step only, and the fix is saved as a new version.</p></article>
         <article><span>04 / WHEN STUCK</span><h3>It asks you to show it</h3><p>A step that still fails can pause the run. Do it yourself in the live browser and resume: your action is saved with the next version.</p></article>
       </div>
-      <p class="how-note"><span aria-hidden="true">↳</span> Requests in other words or another language find the right procedure and fill in its values. <a href="https://github.com/OthmaneBlial/FreeComputerUse/blob/main/docs/TEACH.md">How teaching works</a>.</p>
+      <p class="how-note"><span aria-hidden="true">↳</span> Requests in other words or another language find the right procedure and fill in its values. Run it from the dashboard, from <a href="https://github.com/OthmaneBlial/FreeComputerUse/blob/main/docs/MCP.md">Claude Code, Codex or Cursor over MCP</a>, or <a href="https://github.com/OthmaneBlial/FreeComputerUse/blob/main/docs/TEACH.md#export-to-playwright">export it as a Playwright script</a>. <a href="https://github.com/OthmaneBlial/FreeComputerUse/blob/main/docs/TEACH.md">How teaching works</a>.</p>
     </section>
 
     <section class="play-section page-section" id="play" aria-labelledby="play-title">
@@ -156,7 +156,7 @@ type "{{params.notes}}" into field "Release notes" | field "Notes de version"
 click "Next" | "Suivant"
 click "Save and publish" | "Enregistrer et publier" (sensitive)
 click "Send changes for review" | "Envoyer les modifications pour examen"
-expect "In review" | "En cours d'examen"</code><small>Runs against the local simulator in <b>fixtures/playConsole.ts</b>, which is not Google software.</small></pre>
+expect "In review" | "En cours d'examen"</code><small>Runs against the local simulator in <b>src/demo/playConsole.ts</b>, which is not Google software.</small></pre>
         <button class="copy-button" type="button" data-copy="play-steps">Copy steps</button>
         <p class="status-note"><b>Tested on:</b> the local simulator, in English and French, with several accounts and a blocking policy error. On the real Play Console, only the signed-out start was checked on 25 October 2026: the run paused, with no action and no model call. <a href="https://github.com/OthmaneBlial/FreeComputerUse/blob/main/docs/GOOGLE_PLAY.md">Full walkthrough</a>.</p>
       </div>
@@ -266,8 +266,8 @@ expect "In review" | "En cours d'examen"</code><small>Runs against the local sim
       </div>
       <div class="faq-list">
         <details>
-          <summary>Are procedures in the npm package?</summary>
-          <p>Not yet. The npm release <code>0.2.23</code> predates procedures, teach mode and smart replay. They are on <code>main</code>: <a href="#start">run from source</a> until the next release.</p>
+          <summary>How is it different from browser-use, Stagehand or Playwright?</summary>
+          <p>It is made for repeating your own web tasks: teach by doing, replay on your machine without a model, repair one step, approve what matters. The others fit open-ended tasks, products you are coding and test suites better. See the <a href="https://github.com/OthmaneBlial/FreeComputerUse#compared-with-other-tools">sourced comparison</a>.</p>
         </details>
         <details>
           <summary>Will it publish my app to Google Play by itself?</summary>
@@ -285,17 +285,14 @@ expect "In review" | "En cours d'examen"</code><small>Runs against the local sim
     </section>
 
     <section class="start-section page-section" id="start" aria-labelledby="start-title">
-      <div class="start-copy"><p class="eyebrow">GET RUNNING LOCALLY</p><h2 id="start-title">Try it without a key.<br><em>Teach it from source.</em></h2><p>Requires Node.js 22.13+, npm and an installed browser. The npm release covers goal-driven tasks; procedures and teach mode run from <code>main</code> until the next release. Add a model key or a signed-in CLI for open-ended work.</p><a class="button-primary" href="https://github.com/OthmaneBlial/FreeComputerUse#quick-start">Open setup instructions <span aria-hidden="true">↗</span></a></div>
+      <div class="start-copy"><p class="eyebrow">GET RUNNING LOCALLY</p><h2 id="start-title">See it work first.<br><em>No key, no clone.</em></h2><p>Requires Node.js 22.13+ and Google Chrome. The demo opens the dashboard, replays a saved procedure on a local simulator and deletes its data when you stop it. Add a model key or a signed-in CLI later, for open-ended work and repairs.</p><a class="button-primary" href="https://github.com/OthmaneBlial/FreeComputerUse#install">Open setup instructions <span aria-hidden="true">↗</span></a></div>
       <div class="code-card">
-        <pre class="terminal"><span>01 / TERMINAL</span><code id="start-commands"># From source, with procedures
-git clone https://github.com/OthmaneBlial/FreeComputerUse.git
-cd FreeComputerUse && npm ci
-cp .env.example .env && chmod 600 .env
-FCU_BROWSER_CHANNEL=chrome npm run dev
+        <pre class="terminal"><span>01 / TERMINAL</span><code id="start-commands"># The demo
+npx free-computer-use demo
 
-# Or the npm release, without procedures
-npm install --global free-computer-use@0.2.23
-FCU_BROWSER_CHANNEL=chrome agent ui</code><small>Then open <b>http://127.0.0.1:4318</b></small></pre>
+# Your own tasks
+npm install --global free-computer-use
+FCU_BROWSER_CHANNEL=chrome free-computer-use ui</code><small>The dashboard opens at <b>http://127.0.0.1:4318</b><!-- npm-pending --><br>npm still serves 0.2.23, without the demo. Until 0.3.0 is there, use the <a href="https://github.com/OthmaneBlial/FreeComputerUse#readme">release command in the README</a>.<!-- /npm-pending --></small></pre>
         <button class="copy-button" type="button" data-copy="start-commands">Copy commands</button>
       </div>
     </section>

@@ -347,3 +347,22 @@ test('dashboard stores a key write-only, writes a procedure, runs it from a Fren
     for(const [name,value] of [['FCU_DATA_DIR',saved.dir],['FCU_SECRET_STORE',saved.store],['DEEPSEEK_API_KEY',saved.key]] as const)if(value===undefined)delete process.env[name];else process.env[name]=value;
   }
 });
+
+test('a manual click that starts a navigation reads the page again instead of failing',{timeout:60_000},async()=>{
+  const fixture=await startFixtures(),folder=await mkdtemp(join(tmpdir(),'fcu-manual-')),previous=process.env.FCU_DATA_DIR;process.env.FCU_DATA_DIR=folder;
+  const dashboard=await startServer({port:0,quiet:true});
+  try{
+    const home=await fetch(dashboard.url),cookie=home.headers.get('set-cookie')!.split(';')[0]!,token=/csrf-token" content="([^"]+)/.exec(await home.text())![1]!;
+    const post=(path:string,body:unknown)=>fetch(`${dashboard.url}/api/${path}`,{method:'POST',headers:{cookie,'x-fcu-token':token,origin:dashboard.url,'content-type':'application/json'},body:JSON.stringify(body)});
+    assert.equal((await post('teach/start',{url:fixture.url+'/jobs',mode:'ultra'})).status,202);
+    while(!dashboard.getAgent()?.recorder.active)await new Promise(done=>setTimeout(done,50));
+    const agent=dashboard.getAgent()!,observe=agent.observe.bind(agent);let calls=0;
+    agent.observe=async()=>{if(++calls===1)throw new Error('frame.evaluate: Execution context was destroyed, most likely because of a navigation');return observe();};
+    const box=(await agent.browser.page.getByRole('link',{name:'Apply now'}).boundingBox())!;
+    const clicked=await post('control/manual',{type:'click',x:box.x+5,y:box.y+5});
+    assert.equal(clicked.status,200,await clicked.text());assert(calls>=2,'The page is read again');
+    agent.observe=async()=>{throw new Error('Another failure');};
+    assert.equal((await post('control/manual',{type:'scroll',y:10})).status,400,'Other errors are still reported');
+    agent.observe=observe;
+  }finally{await dashboard.close();if(previous===undefined)delete process.env.FCU_DATA_DIR;else process.env.FCU_DATA_DIR=previous;await fixture.close();await rm(folder,{recursive:true,force:true});}
+});

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Clicking a link while teaching or in manual control no longer shows a
+  navigation error in the dashboard.
+
 ## 0.3.0 - 2026-12-22
 
 ### Try it and connect it

@@ -1,170 +1,276 @@
-# FreeComputerUse
+<h1 align="center">FreeComputerUse</h1>
 
-![FreeComputerUse — teach it once, replay it without the model](assets/readme/hero.svg)
+<p align="center"><strong>A browser agent you teach once. It replays the task on your machine without calling the model.</strong></p>
 
-<p align="center">
-  <a href="https://www.npmjs.com/package/free-computer-use"><img alt="npm version" src="https://img.shields.io/npm/v/free-computer-use?style=flat-square&labelColor=18251f&color=c4e967"></a>
-  <a href="https://github.com/OthmaneBlial/FreeComputerUse/releases/latest"><img alt="Latest GitHub release" src="https://img.shields.io/github/v/release/OthmaneBlial/FreeComputerUse?style=flat-square&labelColor=18251f&color=c4e967"></a>
-  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-c4e967?style=flat-square&labelColor=18251f"></a>
-  <img alt="Node.js 22.13 or newer" src="https://img.shields.io/badge/Node.js-22.13%2B-43853d?style=flat-square&labelColor=18251f">
-</p>
-
-<p align="center">
-  <a href="#watch-it-work">Watch it work</a> ·
-  <a href="#quick-start">Quick start</a> ·
-  <a href="#teach-it-once-replay-it">Teach &amp; replay</a> ·
-  <a href="#choose-a-model">Choose a model</a> ·
-  <a href="https://othmaneblial.github.io/FreeComputerUse/">Project site</a>
-</p>
-
-**Teach it once. Replay it without the model.** FreeComputerUse is an open-source browser agent that runs Playwright on your machine. Give it a goal with the model you choose, or show it a task once. It saves the steps as a procedure, replays them locally with zero model calls, asks the model only to repair what changed, and stops for your approval before anything is submitted.
+https://github.com/user-attachments/assets/1ae17065-d5f6-47c7-abd1-488428061bb5
 
 ```bash
 npx free-computer-use demo
 ```
 
-The demo needs Node.js 22.13+ and Google Chrome. It replays a saved procedure on a local simulator with no model key.
+<p align="center">
+  <a href="https://www.npmjs.com/package/free-computer-use"><img alt="npm version" src="https://img.shields.io/npm/v/free-computer-use?style=flat-square&labelColor=18251f&color=c4e967"></a>
+  <a href="https://github.com/OthmaneBlial/FreeComputerUse/releases/latest"><img alt="Latest GitHub release" src="https://img.shields.io/github/v/release/OthmaneBlial/FreeComputerUse?style=flat-square&labelColor=18251f&color=c4e967"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-c4e967?style=flat-square&labelColor=18251f"></a>
+  <img alt="Node.js 22.13 or newer" src="https://img.shields.io/badge/Node.js-22.13%2B-c4e967?style=flat-square&labelColor=18251f">
+</p>
 
-## Watch it work
+The demo needs Node.js 22.13+ and Google Chrome. It opens the dashboard and replays a saved procedure on a small website that runs on your computer. There is no key, account, clone or `.env` file, and its data is deleted when you stop it.
 
-[![A Play release procedure written once, then replayed from a French request](assets/readme/procedure-demo.gif)](https://othmaneblial.github.io/FreeComputerUse/lab/media/procedure-demo.mp4)
+<!-- npm-pending -->
+> **npm still serves 0.2.23, which has no demo.** Until 0.3.0 is there, run the same demo from the GitHub release:
+>
+> ```bash
+> npx -y --package https://github.com/OthmaneBlial/FreeComputerUse/releases/download/v0.3.0/free-computer-use-0.3.0.tgz free-computer-use demo
+> ```
+<!-- /npm-pending -->
 
-One uncut dashboard session, in real time. The steps of a Google Play release are written once, with English and French labels. A request in French finds them, fills in the app, version and bundle, asks only for the release notes, and replays everything on the local Play Console simulator (not Google software): 11 browser actions, **0 model calls**, and 3 approvals you give (the site, Save and publish, Send changes for review). The run counts only because the simulator holds the new version in review. [Full video](https://othmaneblial.github.io/FreeComputerUse/lab/media/procedure-demo.mp4) · [How it was recorded](scripts/capture-procedure-video.ts).
+[Why](#why-it-is-different) · [Teach and replay](#teach-and-replay) · [Features](#features) · [MCP](#use-it-from-claude-code-codex-or-cursor) · [Benchmark](#measured) · [Comparison](#compared-with-other-tools) · [Security](#security) · [FAQ](#faq) · [Website](https://othmaneblial.github.io/FreeComputerUse/)
 
-[![An open-ended incident investigation planned by DeepSeek Flash](https://othmaneblial.github.io/FreeComputerUse/lab/media/incident-poster.jpg)](https://othmaneblial.github.io/FreeComputerUse/lab/media/incident-demo.mp4)
+## Why it is different
 
-An open-ended task planned by a model: DeepSeek Flash investigates a synthetic API incident across six pages, then fills in and downloads a brief, with 19 browser actions, 9 model calls and 28,680 tokens. Nothing is rolled back and no one is contacted. One recorded run, not a success rate. [Watch it](https://othmaneblial.github.io/FreeComputerUse/lab/media/incident-demo.mp4) · [Its evidence](assets/readme/incident-evidence.json).
+Many browser agents ask a model what to do at every step, on every run. That makes sense the first time. It is a waste the fiftieth time you publish a release, download an invoice or fill in the same form.
 
-## Quick start
+FreeComputerUse saves the task as a **procedure**: readable steps with named values.
 
-Requires Node.js 22.13+, npm and an installed browser. These commands use system Chrome and do not download a separate browser.
+- **Replays cost nothing.** While the page still matches, no model is called.
+- **A changed page is a small repair.** If a button was renamed, the model fixes that step and the fix is saved.
+- **You keep the last word.** Publishing, paying and deleting ask you every time, even in a procedure you recorded.
 
-### From source
+## Teach and replay
+
+![The dashboard records a task, finds it again from a French request, replays it with zero model calls, then repairs one renamed button](docs/media/teach-and-replay.gif)
+
+**1. Teach it** in any of four ways:
+
+| | |
+| --- | --- |
+| **Show it** | Press **Teach me** and do the task in the live browser. |
+| **Write it** | List the steps in plain English or French. |
+| **Keep a run** | Save a task that a model completed. |
+| **Show one step** | When a step fails, do it yourself. Your action is saved. |
+
+**2. Ask for it** in other words, or in another language:
+
+```text
+Publie l'app "Snake Arena" en production avec ./build/snake-1.5.aab
+```
+
+It finds the procedure, reads the app and the file from the sentence, and asks only for what is missing.
+
+**3. Replay it.** Playwright runs the steps on your machine, and a check at the end confirms the result.
+
+The recording above is a real session on the bundled Play Console simulator, which is not Google software. The French request ran 9 browser actions with 0 model calls. After the site renamed a button, the next run used 2 model calls and repaired 1 step. The run after that was back to 0. [How it was recorded](scripts/capture-launch-video.ts) · [Teaching guide](docs/TEACH.md)
+
+## Features
+
+| | |
+| --- | --- |
+| **Procedures** | Named values, alternative labels, a success check, versions you can restore, JSON import and export |
+| **Smart replay** | Saved alternatives first, then a model repair of the step that failed |
+| **Playwright export** | A readable script with no secrets or saved values in it. It asks before sensitive steps |
+| **MCP server** | Claude Code, Codex or Cursor can list and run your procedures |
+| **Goals in plain words** | Without a procedure, a model plans typed actions in small batches |
+| **Live dashboard** | Watch the browser, take control, pause, edit the plan, read the log and the cost |
+| **Approvals** | New sites and sensitive steps wait for you |
+| **Your choice of model** | Claude, DeepSeek, OpenAI, any OpenAI-compatible API, or a signed-in Claude Code or Codex CLI |
+| **Retries and fallback** | Backup providers, escalation to a stronger model, and limits on calls, tokens and cost |
+| **No-key reading** | Extract text, links or a table from a page without any model |
+| **Files and sessions** | Uploads, checked downloads, iframes, tabs, and a browser profile that keeps you signed in |
+| **Optional vision** | A masked screenshot as the last resort, off by default |
+| **Reports and history** | Each run is stored locally, with a result you can save as HTML |
+
+## Install
+
+```bash
+npm install --global free-computer-use
+FCU_BROWSER_CHANNEL=chrome free-computer-use ui
+```
+
+Open **http://127.0.0.1:4318**. Teaching, replaying and reading pages work without a key. Add one when you want a model to plan or repair:
+
+```bash
+free-computer-use providers set-key deepseek
+```
+
+<details>
+<summary>Run from source</summary>
 
 ```bash
 git clone https://github.com/OthmaneBlial/FreeComputerUse.git
 cd FreeComputerUse
 npm ci
-cp .env.example .env
-chmod 600 .env
+FCU_BROWSER_CHANNEL=chrome npm run dev
 ```
 
-Set `FCU_BROWSER_CHANNEL=chrome` in `.env`, and a provider if you want model-planned tasks (see [`.env.example`](.env.example)). Then:
+</details>
+
+More detail: [install and permissions](docs/INSTALL.md) · [troubleshooting](docs/TROUBLESHOOTING.md)
+
+## Use it from Claude Code, Codex or Cursor
+
+Teach a task in the dashboard, then let your coding agent run it.
+
+**Claude Code**
 
 ```bash
-npm run agent -- doctor
-npm run dev
+claude mcp add free-computer-use --env FCU_BROWSER_CHANNEL=chrome --env FCU_DATA_DIR="$HOME/.free-computer-use" -- npx -y free-computer-use mcp
 ```
 
-Open **http://127.0.0.1:4318**. To try procedures without a model, follow the [Google Play walkthrough](docs/GOOGLE_PLAY.md) on the local simulator.
-
-### From npm
+**Codex**
 
 ```bash
-npm install --global free-computer-use@0.3.0
-FCU_BROWSER_CHANNEL=chrome agent doctor
-FCU_BROWSER_CHANNEL=chrome agent ui
+codex mcp add free-computer-use --env FCU_BROWSER_CHANNEL=chrome --env FCU_DATA_DIR="$HOME/.free-computer-use" -- npx -y free-computer-use mcp
 ```
 
-## Teach it once, replay it
+**Cursor**, in `~/.cursor/mcp.json`. Use a full path for the data folder:
 
-There are four ways to make a procedure:
-
-1. **Show it:** press **Teach me** and do the task in the live browser.
-2. **Write it:** list the steps in plain English or French, with `|` between alternatives.
-3. **Keep a run:** save a task the model completed.
-4. **Show one step when stuck:** a failing step pauses the run, you do it, and your action is saved.
-
-A later request in other words or another language finds the procedure:
-
-```text
-Publie la version 1.5 de l'app "Snake Arena" avec ./build/snake-1.5.aab
+```json
+{
+  "mcpServers": {
+    "free-computer-use": {
+      "command": "npx",
+      "args": ["-y", "free-computer-use", "mcp"],
+      "env": {
+        "FCU_BROWSER_CHANNEL": "chrome",
+        "FCU_DATA_DIR": "/Users/you/.free-computer-use"
+      }
+    }
+  }
+}
 ```
 
-It reads `app`, `version` and `bundle` from the request, asks for the release notes, and replays the steps locally. Saved alternative targets are tried first. If a button was renamed, the model repairs that step only and the fix is saved as a new version. If most steps stop matching, for example on another language, it plans the rest from the page in one request, and the procedure's success check must still pass. Publishing, paying, deleting and similar steps ask for your approval on every run; a recorded demonstration is never a standing approval.
+Teach into the same folder:
 
-- [Teach a procedure](docs/TEACH.md): record, write or keep, then manage, version, export and import.
-- [Google Play releases](docs/GOOGLE_PLAY.md): the full walkthrough, several developer accounts, blocking errors, and what was checked on the real console.
+```bash
+FCU_BROWSER_CHANNEL=chrome FCU_DATA_DIR="$HOME/.free-computer-use" npx free-computer-use ui
+```
 
-## Measured: pay for the first run, replays are free
+Then ask: *"List my saved procedures and run the release one for Snake Arena."* Approvals still go to you, so the host must support MCP form elicitation. Without it, sensitive steps are refused. [All six tools and their limits](docs/MCP.md)
 
-The same Play release nine times on the local simulator: explore, replay with new values, replay after a UI change, switch to French and back. A run counts only if the simulator holds the new version in review.
+## What people can use it for
 
-| Model, 25 October 2026 | Runs correct | First run | UI change | First French run | Other six replays |
+- **Release an app.** Upload a bundle, add the notes and send it for review. [Google Play walkthrough](docs/GOOGLE_PLAY.md)
+- **Download recurring documents.** Filter invoices, open the right one and check the file that arrived.
+- **Fill in the same internal form** with new values each time.
+- **Collect facts from pages.** Prices, tables and links, returned as a table or an HTML report.
+- **Start a Playwright script** by doing the task instead of writing selectors.
+
+[Goals to copy, with their checked results](docs/USEFUL_EXAMPLES.md)
+
+## Measured
+
+The same release, nine times, on the local simulator: explore, replay, change the interface, switch to French and back. A run counts only if the simulator holds the new version in review.
+
+| Model, 25 October 2026 | Correct runs | First run | After a UI change | First run in French | The other six replays |
 | --- | :---: | ---: | ---: | ---: | ---: |
-| DeepSeek Flash API, 3 trials | 27 of 27 | 8–9 calls, 17–20k tokens | 3–4 calls | 6–8 calls | 0 calls |
-| Claude Code, `claude-opus-5-5` | 9 of 9 | 9 calls | 4 calls | 7 calls | 0 calls |
-| Codex CLI, `gpt-6.1-sol` | 9 of 9 | 12 calls | 3 calls | 9 calls | 0 calls |
+| DeepSeek Flash API, 3 trials | 27 of 27 | 8–9 calls | 3–4 calls | 6–8 calls | **0 calls** |
+| Claude Code, `claude-opus-5-5` | 9 of 9 | 9 calls | 4 calls | 7 calls | **0 calls** |
+| Codex CLI, `gpt-6.1-sol` | 9 of 9 | 12 calls | 3 calls | 9 calls | **0 calls** |
 
-A DeepSeek trial of nine runs cost $0.0052 to $0.0057. After the first French run, the procedure keeps both labels and both success texts, so it switches languages with no model call. This is one task on one simulator, a small sample. See the [method, raw results and limits](docs/BENCHMARKS.md#procedures-and-token-savings).
+With DeepSeek, nine runs cost $0.0052 to $0.0057 in total. A first run took about 46 s and a replay 2.6 to 2.8 s. This is one task on one simulator, so it does not predict success on other websites. [Method, raw results and failures](docs/BENCHMARKS.md#procedures-and-token-savings)
 
-## Try it without a model key
+## Compared with other tools
 
-Enter one of these goals in the dashboard:
+Checked against each project's own documentation on 22 December 2026.
 
-| Goal | What you get |
-| --- | --- |
-| `Read the page` | Visible page text |
-| `Extract the links` | Link labels and URLs |
-| `Extract the first 5 links` | A verified, bounded link list |
-| `Extract the table` | Three rows from the [practice revenue table](https://othmaneblial.github.io/FreeComputerUse/lab/reports.html) |
+| | FreeComputerUse | [browser-use](https://github.com/browser-use/browser-use) 1.0 | [Stagehand](https://docs.stagehand.dev) v4 | [Playwright](https://playwright.dev) |
+| --- | --- | --- | --- | --- |
+| **Made for** | Repeating your own web tasks | Open-ended tasks, from Python | Building browser automation in code | Tests and scripts in code |
+| **Teach by doing** | Yes, in a dashboard | Separate project, [workflow-use](https://github.com/browser-use/workflow-use) | Not in its docs index | Yes, [codegen](https://playwright.dev/docs/codegen) writes code |
+| **Repeat without a model** | Yes, on your machine | [History replay was removed in 1.0](https://github.com/browser-use/browser-use/blob/main/MIGRATING.md#removed-in-10) | [Cached actions](https://docs.stagehand.dev/v4/best-practices/caching), on Browserbase browsers only | Yes, scripts never call one |
+| **When the page changes** | Repairs the step and saves a version | The model works it out on each run | `act()` falls back to the model | You fix it, or the [healer agent](https://playwright.dev/docs/test-agents) does |
+| **Human approval** | Built in for sensitive steps | [You add a tool](https://docs.browser-use.com/open-source/tools) | [You add it in code](https://docs.stagehand.dev/v4/cookbooks/approve-form-submission) | You write it |
+| **License** | MIT | MIT | MIT | Apache-2.0 |
 
-These local strategies make zero model calls. They are narrow page-reading jobs; general browsing tasks need a configured model.
+**Choose something else when it fits better.** browser-use is stronger for open-ended tasks and hosted browsers. Stagehand suits a product you are coding. Playwright is the right tool for a test suite. The closest project is workflow-use, which also records a workflow and replays it without a model; its README describes it as very early and not for production.
 
 ## How it works
 
-1. Read the page structure and accessible controls.
-2. Ask your selected provider for a small, typed batch of actions.
-3. Run the actions locally with Playwright. Opening a new site asks for approval.
-4. Check the result, repair bounded failures, and fall back to a screenshot only if you turned on the [vision fallback](docs/PROVIDERS.md#vision-fallback).
+```mermaid
+flowchart LR
+  A[Your request] --> B{Saved procedure?}
+  B -- yes --> C[Replay steps with Playwright]
+  B -- no --> D[Model plans typed actions]
+  D --> C
+  C --> E{Step still matches?}
+  E -- no --> F[Model repairs that step]
+  F --> C
+  E -- yes --> G{Sensitive?}
+  G -- yes --> H[You approve]
+  G -- no --> I[Check the result]
+  H --> I
+```
 
-The model cannot run shell commands or arbitrary JavaScript. Browser profiles, execution, history and downloads stay on your machine. Your task and the selected page context go to the provider you choose.
+The model only sees a compressed view of the page and only returns actions from a fixed list. It cannot run shell commands or JavaScript. [Architecture](docs/ARCHITECTURE.md)
 
-## Choose a model
+## Models
 
-Use an API key or a signed-in provider CLI. API usage and consumer subscriptions have separate billing and limits.
-
-| Route | Setup | Live evidence |
+| Route | Setup | Tested live |
 | --- | --- | --- |
-| Claude API | `agent providers set-key anthropic`, or `ANTHROPIC_API_KEY`; default model `claude-opus-5-5` | Contract tests only, no key yet |
-| DeepSeek API | `agent providers set-key deepseek`, or `DEEPSEEK_API_KEY`; default model `deepseek-flash` | Procedure benchmark, 27 of 27 |
-| OpenAI API | `agent providers set-key openai` and `OPENAI_MODEL` | Contract tests only, no key yet |
-| xAI, Gemini, Mistral, OpenRouter | `LLM_PROVIDER=openai-compatible` with `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY` | Contract tests only |
-| Claude Pro/Max plan | Sign in with Claude Code 2.1.310+, then `LLM_PROVIDER=claude-subscription` | Procedure benchmark, 9 of 9 |
-| ChatGPT plan | Sign in with Codex CLI, then `LLM_PROVIDER=codex-subscription` | Procedure benchmark, 9 of 9 |
+| DeepSeek API | `providers set-key deepseek` | Yes, benchmark above |
+| Claude Pro or Max plan | Sign in to Claude Code, `LLM_PROVIDER=claude-subscription` | Yes, benchmark above |
+| ChatGPT plan | Sign in to Codex CLI, `LLM_PROVIDER=codex-subscription` | Yes, benchmark above |
+| Claude API | `providers set-key anthropic` | Not yet, contract tests only |
+| OpenAI API | `providers set-key openai` and `OPENAI_MODEL` | Not yet, contract tests only |
+| xAI, Gemini, Mistral, OpenRouter and others | `LLM_PROVIDER=openai-compatible` | Not yet, contract tests only |
 
-`agent providers test <id>` sends one real request. The dashboard has the same test, a write-only key field and a per-task model menu. Keys go to the macOS Keychain or a private file. Some Codex calls wait several minutes; set `FCU_CLI_TIMEOUT_MS=300000` if they time out. Retries, fallback providers and escalation to a stronger model are described in the [provider guide](docs/PROVIDERS.md).
+`free-computer-use providers test <id>` sends one real request to check yours. [Provider guide](docs/PROVIDERS.md)
 
-## Use with an MCP host
+## Security
 
-Run `agent mcp` to expose six bounded tools over local `stdio`: list and run saved procedures, and start, inspect, follow and stop a browser task. `follow` returns completion checks. Site and sensitive-action approvals still need a human response in a host that supports form elicitation. No HTTP endpoint is opened. See [MCP setup and limits](docs/MCP.md).
+- The browser, its profile, history and downloads stay on your computer. Your goal and the page context needed to plan go to the provider you choose.
+- Sensitive steps ask on every run. A recording is never a standing approval.
+- Passwords become values that are asked for again. They are never saved in a procedure or an export.
+- Keys go to the macOS Keychain or a private file.
+- Normal mode asks before each new site and blocks private network addresses. Ultra mode is opt-in and skips those checks.
 
-## Privacy and security
+Sensitive-step detection uses rules and can miss a deceptive page. Local data is not encrypted. Read the [security boundaries](SECURITY.md), [threat model](docs/THREAT_MODEL.md) and [local data guide](docs/LOCAL_DATA.md) before using personal accounts.
 
-- Browser execution, profiles, history, and downloads stay local. The selected task and page context go to your model provider. Screenshots are not sent unless you set `FCU_VISION=1`; then last-resort repairs include a viewport screenshot with form fields masked.
-- It does not solve CAPTCHAs or 2-Step Verification. When a page looks like a sign-in or security challenge, it pauses so you can take control.
-- Normal mode asks before moving to a new site and blocks connections to private and reserved addresses. Ultra mode is opt-in and skips those origin checks.
-- Sensitive actions have a separate approval step on every run. Detection relies on heuristics and cannot identify every deceptive page.
-- Procedure exports contain steps, parameter names and checks, never parameter values, file paths, run history or keys.
-- Local data is not encrypted and does not expire automatically. See [data storage and deletion](docs/LOCAL_DATA.md) and the [security boundaries](SECURITY.md) before using personal data.
+## Limits
 
-## Evidence and support
+- Tested on macOS with Chrome. Windows and Linux are unverified; [reports are welcome](https://github.com/OthmaneBlial/FreeComputerUse/issues).
+- It does not solve CAPTCHAs or 2-Step Verification. It pauses so that you can.
+- Request matching understands English and French best.
+- On the real Google Play Console, only the signed-out start was checked. The full release ran on the simulator.
+- Open-ended tasks can fail, and the results depend on the model and the site.
 
-The full local gate covers TypeScript, the test suite, the build, a credential-pattern scan and the production dependency audit. On 25 October 2026 it passed with 221 of 221 tests on macOS 26.6, Node 25.9.0 and Chrome 155. Platform limits and dated provider evidence are in the [support matrix](docs/SUPPORT_MATRIX.md). Tests do not certify an untested provider, browser, operating system or real website.
+## FAQ
 
-The public task suite measured on 18 September passed 14 first runs and 14 compatible repeats in that single trial; the repeats made zero model calls. These synthetic and public-web measurements do not predict success on arbitrary sites. See the [report](artifacts/benchmark-public.json) and [method limits](docs/BENCHMARKS.md).
+<details>
+<summary><b>Is it really free?</b></summary>
 
-Run the full local checks with `FCU_BROWSER_CHANNEL=chrome npm run validate`. No provider key is required for that gate.
+The software is MIT licensed and has no paid tier. If you use a model API, you pay its provider. Replays that need no repair call no model.
+</details>
 
-## Project links
+<details>
+<summary><b>What happens when a website changes?</b></summary>
 
-- [Project site and task library](https://othmaneblial.github.io/FreeComputerUse/)
-- [Teach a procedure](docs/TEACH.md) · [Google Play releases](docs/GOOGLE_PLAY.md) · [Benchmarks](docs/BENCHMARKS.md)
-- [Useful browser-task examples](docs/USEFUL_EXAMPLES.md)
-- [Install and permissions](docs/INSTALL.md) · [troubleshooting and known limits](docs/TROUBLESHOOTING.md)
-- [Architecture](docs/ARCHITECTURE.md) · [local data](docs/LOCAL_DATA.md) · [local validation](docs/LOCAL_VALIDATION.md)
-- [Latest GitHub release](https://github.com/OthmaneBlial/FreeComputerUse/releases/latest) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
+Saved alternatives are tried first. If none match, the model repairs that step and the fix becomes a new version, which you can undo. With no model configured, the run stops, or pauses so you can show the step.
+</details>
 
-Useful contributions include reproducible tasks, safer permission scopes, and checks that make results easier to trust. Keep examples synthetic or read-only; never include credentials or personal data in traces.
+<details>
+<summary><b>Can it publish or pay for something without me?</b></summary>
 
-[MIT License](LICENSE) · Built with TypeScript and Playwright.
+Steps it recognises as sensitive wait for your approval on every run. The detection uses rules, so watch runs on important accounts.
+</details>
+
+<details>
+<summary><b>Can I use the result without FreeComputerUse?</b></summary>
+
+Yes. Export the procedure as a [Playwright script](docs/TEACH.md#export-to-playwright). It needs only Node.js and the `playwright` package.
+</details>
+
+<details>
+<summary><b>Does it collect usage data?</b></summary>
+
+The project has no telemetry. It contacts the websites you open and the model provider you configure.
+</details>
+
+## Contributing
+
+Start with a [good first issue](https://github.com/OthmaneBlial/FreeComputerUse/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22), a test on Windows or Linux, or a task that failed for you. [How to contribute](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Support matrix](docs/SUPPORT_MATRIX.md)
+
+If it saves you a repeated task, a star helps other people find it.
+
+[MIT License](LICENSE)

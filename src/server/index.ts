@@ -226,7 +226,9 @@ export async function startServer(options:{port?:number;headed?:boolean;quiet?:b
             const file=agent.variables.file(action.file),chooser=page.waitForEvent('filechooser',{timeout:4000});
             await agent.browser.interaction.manualClick(action.x,action.y,manualOptions);await (await chooser).setFiles(file);
           }
-          await agent.observe();
+          // The action may have started a navigation, which interrupts reading the page.
+          for(let attempt=1;;attempt++)try{await agent.browser.page.waitForLoadState('domcontentloaded',{timeout:5000});await agent.observe();break;}
+          catch(error){if(attempt===3||!/context was destroyed|because of a navigation/i.test(String(error)))throw error;}
         }else throw new Error('Unknown control');send(200,{ok:true});return;
       }
       send(404,{error:'Not found'});
