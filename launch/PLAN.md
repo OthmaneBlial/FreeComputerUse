@@ -14,40 +14,32 @@ Nothing here has been posted. Every draft uses only results recorded in this rep
 
 ## Before you post anything
 
-- [ ] **Publish to npm.** Until then `npx free-computer-use demo` fails for strangers, because npm still serves 0.2.23. Create a granular token with read and write access to `free-computer-use` on npmjs.com, then store it (the command asks for the value):
-
-  ```bash
-  security add-generic-password -U -a npmjs -s codex.npmjs.org.auth-token -w
-  ```
-
+- [x] **Publish to npm.** Done on 22 December 2026: `npx free-computer-use demo` runs 0.3.0.
 - [ ] **Decide on 0.3.1.** The 0.3.0 package was built before the new logo and colours, and before the fix for a false navigation error in Teach mode. The film shows the new look. Publish 0.3.1 before Show HN so that the demo matches it.
-- [ ] Run `npx free-computer-use demo` from an empty folder and watch it finish.
-- [ ] Delete the `npm-pending` blocks in `README.md` and `docs/index.html`.
+- [x] Run `npx free-computer-use demo` from an empty folder. Repeat this after every release.
 - [ ] Try the demo on one other computer, ideally Linux or Windows. Neither has been tested.
 
 ## Calendar
 
 | Date | Do | Done when |
 | --- | --- | --- |
-| Tue 22 Dec | Release, README, film, site, five starter issues | Finished, except npm |
-| Wed 23 Dec | Publish to npm and work through the list above | The npx command works for a stranger |
+| Tue 22 Dec | Release, README, film, site, five starter issues | Finished |
+| Wed 23 Dec | Work through the list above | Every box is ticked |
 | Thu 24 to Sat 26 Dec | No posts. Few people are reading | |
 | Sun 27 Dec | Ask three people who automate browsers to try it while you watch. Ask for problems, not stars | Three lists of problems |
 | Mon 28 to Wed 30 Dec | Fix the worst problem from each list | Fixes released |
-| Thu 31 Dec to Fri 1 Jan | Rest. Read each community's current rules | Rules checked |
+| Thu 31 Dec to Fri 1 Jan | Rest | |
 | Sat 2 Jan | Send the MCP directory and first two list entries | Links saved below |
 | Sun 3 Jan | Rehearse the answers under Show HN. Test every link signed out | |
 | Mon 4 Jan | Buffer for a last fix. No new features | Clean install works |
 | **Tue 5 Jan** | **Show HN**, about 15:00 in Paris (9:00 in New York). Keep the day free | Every question answered |
 | Wed 6 Jan | X thread with the film. Keep answering on HN | |
 | Thu 7 Jan | LinkedIn with the vertical cut | |
-| Fri 8 Jan | r/ClaudeAI | |
+| Fri 8 Jan | Answer comments and open issues | Nothing left unanswered |
 | Sat 9 to Sun 10 Jan | Fix what the week uncovered and release it | Changelog entry |
 | Mon 11 Jan | dev.to article | |
-| Tue 12 Jan | r/Playwright | |
 | Wed 13 Jan | Remaining awesome-list entries | |
 | Thu 14 Jan | **Product Hunt** | Every comment answered |
-| Fri 15 Jan | r/opensource | |
 | Sat 16 to Sun 17 Jan | Review and merge starter-issue pull requests | Contributors thanked in the changelog |
 | Mon 18 Jan | X post: one real task that a user taught, with their permission | |
 | Tue 19 Jan | Short post on what broke and what changed since Show HN | |
@@ -96,64 +88,6 @@ If Show HN gets no attention, do not post it again the next day. Hacker News som
 | Do my pages go to a model? | Not on a matching replay. Planning and repair send the goal and the page context they need to the provider you chose. |
 | Why not let the agent do it each time? | For a task you do once, do that. This is for the tenth time. |
 | Is it safe on my real account? | Start with something harmless. Read the threat model, because local data is not encrypted and approval detection can miss things. |
-
-## Reddit
-
-**I could not read these communities' rules.** Reddit was not accessible to the tool that wrote this plan. Before each post, open the rules in the sidebar and check self-promotion, required flair, account age and any weekly project thread. If a rule forbids the post, skip it.
-
-### r/ClaudeAI
-
-**Title**: I made an MCP server that lets Claude Code replay browser tasks I taught it once
-
-> I built this, it is free and MIT licensed.
->
-> I use Claude Code for most things, but having it work out the same website every time was slow. So I made a tool where I do the task once in a browser, and it saves the steps with named values. Claude Code then calls `list_procedures` and `run_procedure` over MCP.
->
-> When the page has not changed, the replay itself makes no model calls. Claude still reads the request and calls the tool, of course. Before anything is published or sent, you get an approval form. If the client has no form support, that step is refused.
->
-> ```
-> claude mcp add free-computer-use --env FCU_BROWSER_CHANNEL=chrome --env FCU_DATA_DIR="$HOME/.free-computer-use" -- npx -y free-computer-use mcp
-> ```
->
-> I measured it on a local simulator with one release task: 9 model calls the first time, 0 on replays, 4 after I changed the page. Only tested on macOS with Chrome so far.
->
-> Code and film: https://github.com/OthmaneBlial/FreeComputerUse
->
-> Which browser task do you keep asking Claude to do again?
-
-### r/Playwright
-
-**Title**: Recording a browser task by doing it, then exporting it as a Playwright script. What would you change in the output?
-
-> I built an open-source recorder on top of Playwright and I would like a critical look at the scripts it writes.
->
-> You do the task in a normal page. It saves each target with its role, label and text, plus alternatives, so that a renamed button does not break it at once. Values such as a version or file path become parameters, and the exported script asks for them when it runs. It also asks in the terminal before a step that may publish or send something.
->
-> It is meant for repeated personal or office tasks. For a test suite, codegen and normal Playwright code are the better choice.
->
-> You can try it on a local simulator with no account:
->
-> ```
-> npx free-computer-use demo
-> ```
->
-> Repository: https://github.com/OthmaneBlial/FreeComputerUse
->
-> Would you trust fallback locators like these, or would you rather have the script fail?
-
-### r/opensource
-
-**Title**: FreeComputerUse: teach a browser task once and repeat it on your own machine (MIT)
-
-> I maintain this project. It records a web task while you do it and replays it locally with Playwright. A model is only needed to plan something new or repair a step when a page changes, and you choose the provider.
->
-> The browser profile, history and files stay on your computer. There is no hosted version and no account.
->
-> It needs help in places where I cannot test well. Linux and Windows are unverified, and the dashboard has no dark theme. I opened five small issues with clear steps for a first contribution:
->
-> https://github.com/OthmaneBlial/FreeComputerUse/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22
->
-> If you try the demo and it fails, the error text is as useful to me as a pull request.
 
 ## X
 
@@ -327,5 +261,5 @@ Read each guide again on the day. Send one entry per pull request and say that y
 | --- | --- |
 | [`docs/media/freecomputeruse-film.mp4`](../docs/media/freecomputeruse-film.mp4) | X, Product Hunt, dev.to. 70 s, 1920×1080 |
 | [`docs/media/freecomputeruse-vertical.mp4`](../docs/media/freecomputeruse-vertical.mp4) | LinkedIn, Shorts, Reels. 29 s, 1080×1920 |
-| [`docs/media/teach-and-replay.gif`](../docs/media/teach-and-replay.gif) | Reddit, dev.to. Silent, 2.1 MB |
+| [`docs/media/teach-and-replay.gif`](../docs/media/teach-and-replay.gif) | dev.to, Product Hunt. Silent, 2.1 MB |
 | [`docs/social-preview.png`](../docs/social-preview.png) | Link cards. 1280×640 |

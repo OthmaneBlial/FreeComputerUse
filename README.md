@@ -17,14 +17,6 @@ npx free-computer-use demo
 
 The demo needs Node.js 22.13+ and Google Chrome. It opens the dashboard and replays a saved procedure on a small website that runs on your computer. There is no key, account, clone or `.env` file, and its data is deleted when you stop it.
 
-<!-- npm-pending -->
-> **npm still serves 0.2.23, which has no demo.** Until 0.3.0 is there, run the same demo from the GitHub release:
->
-> ```bash
-> npx -y --package https://github.com/OthmaneBlial/FreeComputerUse/releases/download/v0.3.0/free-computer-use-0.3.0.tgz free-computer-use demo
-> ```
-<!-- /npm-pending -->
-
 [Why](#why-it-is-different) · [Teach and replay](#teach-and-replay) · [Features](#features) · [MCP](#use-it-from-claude-code-codex-or-cursor) · [Benchmark](#measured) · [Comparison](#compared-with-other-tools) · [Security](#security) · [FAQ](#faq) · [Website](https://othmaneblial.github.io/FreeComputerUse/)
 
 ## Why it is different
