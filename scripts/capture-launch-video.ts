@@ -6,7 +6,7 @@ import {loadEnvironment,runtimeConfig} from '../src/config.js';
 import {startServer} from '../src/server/index.js';
 import {playConsole} from '../src/demo/playConsole.js';
 
-// Records the launch film's dashboard footage at 2x: teach a release, replay it from French, then replay it after the site changed.
+// Records the launch film's dashboard footage at 2x: teach a release, replay it from a new request, then replay it after the site changed.
 // The repair makes real model calls, so LLM_PROVIDER and its key must be set. The simulator is local and is not Google software.
 const root=resolve('.fcu');await mkdir(root,{recursive:true});
 const folder=await mkdtemp(join(root,'launch-film-')),frames=join(folder,'frames');
@@ -27,7 +27,7 @@ const context=await browser.newContext({viewport:null});
 await context.addInitScript(`addEventListener('DOMContentLoaded',()=>{
   const dot=document.createElement('div');dot.popover='manual';
   dot.style.cssText='margin:0;padding:0;border:0;background:none;inset:auto;position:fixed;left:0;top:0;width:34px;height:34px;pointer-events:none;overflow:visible;transform:translate(-80px,-80px)';
-  dot.innerHTML='<svg width="34" height="34" viewBox="0 0 28 28"><path d="M5 3l16 9.5-7 1.6-3.6 6.6z" fill="#101712" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+  dot.innerHTML='<svg width="34" height="34" viewBox="0 0 28 28"><path d="M5 3l16 9.5-7 1.6-3.6 6.6z" fill="#d6371a" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>';
   document.body.append(dot);dot.showPopover();let top=null;
   addEventListener('mousemove',event=>{const modal=document.querySelector('dialog:modal');if(modal!==top){top=modal;dot.hidePopover();dot.showPopover();}dot.style.transform='translate('+(event.clientX-5)+'px,'+(event.clientY-3)+'px)';},true);
 });`);
@@ -47,7 +47,7 @@ async function show(find:(page:import('playwright').Page)=>Locator,settle=1500){
 const typeInto=async(value:string)=>{await press(page.locator('#manual-value'));await page.locator('#manual-value').pressSequentially(value,{delay:26});await press(page.locator('#manual-type'));await pause(800);};
 /** Approves only the simulator and its two publishing steps, and counts the approvals. */
 async function finish(label:string,previous?:string){
-  const approved:string[]=[],until=Date.now()+4*60_000;
+  const approved:string[]=[],until=Date.now()+4*60_000,actions:number[]=[];let calls=0,repairs=0;
   while(Date.now()<until){
     const agent=dashboard.getAgent(),pending=agent?.control.pending;
     if(pending){
@@ -56,8 +56,10 @@ async function finish(label:string,previous?:string){
       await page.locator('#approval').waitFor({state:'visible'});mark(`${label}-approval-${approved.length+1}`);await pause(1500);
       await press(page.locator('#approve'));approved.push(pending.reason);while(dashboard.getAgent()?.control.pending===pending)await pause(40);
     }
+    const metrics=agent?.trace&&agent.trace.id!==previous?agent.trace.metrics as unknown as Record<string,number>:undefined;
+    if(metrics){while(actions.length<metrics.browserActions!){actions.push(1);mark(`${label}-action-${actions.length}`);}if(metrics.llmCalls!>calls){calls=metrics.llmCalls!;mark(`${label}-model-${calls}`);}if(metrics.repairs!>repairs){repairs=metrics.repairs!;mark(`${label}-repaired`);}}
     if(agent?.trace&&agent.trace.id!==previous&&agent.trace.status!=='running'&&!agent.active)break;
-    await pause(120);
+    await pause(60);
   }
   const trace=dashboard.getAgent()!.trace!;mark(`${label}-done`);await pause(2600);
   if(trace.status!=='completed')throw new Error(`${label}: ${trace.status} ${trace.error??''}`);
@@ -93,19 +95,19 @@ try{
   await page.locator('#save-name').pressSequentially('Publish a Play production release',{delay:20});await page.locator('#save-expect').fill('In review');
   const rows=page.locator('#param-rows .param-row'),kinds=await rows.evaluateAll(items=>items.map(item=>[(item.querySelector('input') as HTMLInputElement).value,(item.querySelector('select') as HTMLSelectElement).value,(item.querySelectorAll('input')[1] as HTMLInputElement).value]));
   console.log(JSON.stringify(kinds));
-  for(let index=0;index<kinds.length;index++){const row=rows.nth(index),name=row.getByLabel('Parameter name'),file=kinds[index]![1]==='file';await name.fill(file?'bundle':'notes');await row.getByLabel('Words that introduce it in a request').fill(file?'aab, bundle, fichier':'notes');}
+  for(let index=0;index<kinds.length;index++){const row=rows.nth(index),name=row.getByLabel('Parameter name'),file=kinds[index]![1]==='file';await name.fill(file?'bundle':'notes');await row.getByLabel('Words that introduce it in a request').fill(file?'aab, bundle':'notes');}
   // File parameters keep the name used in the recorded step.
   if(kinds.some(item=>item[1]==='file'&&item[0]&&item[0]!=='bundle'))for(let index=0;index<kinds.length;index++)if(kinds[index]![1]==='file')await rows.nth(index).getByLabel('Parameter name').fill(kinds[index]![0]!);
-  await press(page.locator('#param-add'));const app=rows.last();await app.getByLabel('Parameter name').fill('app');await app.getByLabel('Value used while teaching').fill('Snake Arena');await app.getByLabel('Words that introduce it in a request').fill("app, l'app");
+  await press(page.locator('#param-add'));const app=rows.last();await app.getByLabel('Parameter name').fill('app');await app.getByLabel('Value used while teaching').fill('Snake Arena');await app.getByLabel('Words that introduce it in a request').fill('app');
   await pause(1200);await press(page.locator('#save-submit'));await page.locator('#save-dialog').waitFor({state:'hidden'});mark('teach-saved');await pause(1800);
   await page.locator('#start-url').fill('');
-  const runs=[await ask('french','Publie l\'app "Snake Arena" en production avec ./build/snake-1.5.aab','Nouveaux niveaux')];
-  if(!inReview(15)||runs[0]!.metrics.llmCalls!==0)throw new Error('The French replay must finish in review without the model');
-  redesigned=true;runs.push(await ask('repair','Publish the app "Snake Arena" to production with ./build/snake-1.6.aab','New levels'));
+  const runs=[await ask('replay','Release the app "Snake Arena" with ./build/snake-1.5.aab','New levels')];
+  if(!inReview(15)||runs[0]!.metrics.llmCalls!==0)throw new Error('The replay must finish in review without the model');
+  redesigned=true;runs.push(await ask('repair','Release the app "Snake Arena" with ./build/snake-1.6.aab','Faster start'));
   if(!inReview(16)||!Number(runs[1]!.metrics.llmCalls))throw new Error('The repair scene must use the model and finish in review');
   mark('versions');await press(page.locator('#workflows-open'));await pause(1300);await press(page.getByRole('button',{name:'View / edit'}).first());await pause(900);
   await page.locator('#procedure-versions').scrollIntoViewIfNeeded();mark('versions-list');await pause(2600);await page.keyboard.press('Escape');await page.keyboard.press('Escape');await pause(500);
-  runs.push(await ask('again','Publish the app "Snake Arena" to production with ./build/snake-1.7.aab','Fixes'));
+  runs.push(await ask('again','Release the app "Snake Arena" with ./build/snake-1.7.aab','Fixes'));
   if(!inReview(17)||runs[2]!.metrics.llmCalls!==0)throw new Error('The repaired procedure must replay without the model');
   await cdp.send('Page.stopScreencast');await Promise.all(writes);
   if(errors.length)throw new Error(`Dashboard errors: ${JSON.stringify(errors)}`);

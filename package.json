@@ -74,7 +74,6 @@
     "CHANGELOG.md",
     "docs/*.md",
     "docs/brand-mark.svg",
-    "assets/readme/hero.svg",
     "assets/readme/procedure-demo.gif",
     "assets/readme/incident-evidence.json",
     "artifacts/benchmark-public.json"

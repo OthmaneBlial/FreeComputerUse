@@ -2,7 +2,7 @@
 
 <p align="center"><strong>A browser agent you teach once. It replays the task on your machine without calling the model.</strong></p>
 
-https://github.com/user-attachments/assets/1ae17065-d5f6-47c7-abd1-488428061bb5
+https://github.com/user-attachments/assets/e2c2a414-938a-464e-b356-db423c1bf169
 
 ```bash
 npx free-computer-use demo
@@ -53,7 +53,7 @@ FreeComputerUse saves the task as a **procedure**: readable steps with named val
 **2. Ask for it** in other words:
 
 ```text
-Publish the app "Snake Arena" to production with ./build/snake-1.5.aab
+Release the app "Snake Arena" with ./build/snake-1.5.aab
 ```
 
 It finds the procedure, reads the app and the file from the sentence, and asks only for what is missing.
