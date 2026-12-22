@@ -4,7 +4,7 @@ A procedure is a saved list of browser steps that FreeComputerUse replays
 locally, with new values each time. You can make one in four ways:
 
 1. **Show it**: record what you do in the browser.
-2. **Write it**: list the steps in plain English or French.
+2. **Write it**: list the steps in plain words.
 3. **Keep a run**: save a task the AI completed as a procedure.
 4. **Show one step**: when a run gets stuck, the agent pauses and records how you
    do that step, then continues.

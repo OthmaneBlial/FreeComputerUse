@@ -293,7 +293,7 @@ test('dashboard stores a key write-only, writes a procedure, runs it from a Fren
   const fixture=await startFixtures(),dashboard=await startServer({port:0,quiet:true,provider}),browser=await new Browser({allowedOrigins:[dashboard.url]}).launch(),page=browser.page;
   try{
     await browser.navigate(dashboard.url);
-    await page.getByRole('button',{name:'Providers and keys ↗'}).click();
+    await page.getByRole('button',{name:'Providers and keys'}).click();
     await page.getByLabel('DeepSeek API API key').fill('test-only-ui-key-123456');
     await page.locator('#provider-list section',{hasText:'DeepSeek API'}).getByRole('button',{name:'Save key'}).click();
     await page.getByText('DeepSeek API key saved locally.').waitFor();

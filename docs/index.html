@@ -3,302 +3,232 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101612">
-  <meta name="description" content="An open-source browser agent that runs Playwright on your machine. Teach it a task once and it replays locally without the model, repairs only what changed, and asks before anything sensitive.">
+  <meta name="theme-color" content="#d6371a">
+  <meta name="description" content="An open-source browser agent that runs on your computer. Teach it a task once and it replays the steps without calling a model, repairs only what changed, and asks before anything is sent.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="FreeComputerUse">
-  <meta property="og:title" content="FreeComputerUse — Teach it once. Replay it without the model.">
-  <meta property="og:description" content="A local browser agent you can teach. Saved procedures replay with zero model calls, repair only what changed, and still ask before every sensitive step.">
+  <meta property="og:title" content="FreeComputerUse: teach it once, it repeats it for you">
+  <meta property="og:description" content="A browser agent you can teach. Saved tasks replay on your computer with zero model calls, and still ask before every sensitive step.">
   <meta property="og:url" content="https://othmaneblial.github.io/FreeComputerUse/">
   <meta property="og:image" content="https://othmaneblial.github.io/FreeComputerUse/social-preview.png">
-  <meta property="og:image:alt" content="FreeComputerUse: teach it once, replay it without the model, approve what matters.">
+  <meta property="og:image:alt" content="FreeComputerUse. Teach it once. It repeats it, with 0 model calls.">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="FreeComputerUse — Teach it once. Replay it without the model.">
-  <meta name="twitter:description" content="A local browser agent you can teach. Saved procedures replay with zero model calls and still ask before every sensitive step.">
+  <meta name="twitter:title" content="FreeComputerUse: teach it once, it repeats it for you">
+  <meta name="twitter:description" content="A browser agent you can teach. Saved tasks replay on your computer with zero model calls.">
   <meta name="twitter:image" content="https://othmaneblial.github.io/FreeComputerUse/social-preview.png">
-  <meta name="twitter:image:alt" content="FreeComputerUse: teach it once, replay it without the model, approve what matters.">
-  <title>FreeComputerUse — a local browser agent you can teach</title>
+  <title>FreeComputerUse: a browser agent you teach once</title>
   <link rel="canonical" href="https://othmaneblial.github.io/FreeComputerUse/">
   <link rel="icon" type="image/svg+xml" href="brand-mark.svg">
-  <link rel="stylesheet" href="lab/lab.css">
+  <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="lab/home.css">
   <script type="module" src="lab/home.js"></script>
 </head>
-<body class="home-page">
+<body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <a class="brand" href="#top" aria-label="FreeComputerUse home">
-      <img class="brand-mark" src="brand-mark.svg" alt="">
-      <span>FreeComputerUse<small>LOCAL BROWSER AGENT</small></span>
-    </a>
+  <header class="top">
+    <a class="brand" href="#main"><img src="brand-mark.svg" width="36" height="36" alt="">FreeComputerUse</a>
     <nav aria-label="Main navigation">
-      <a href="#watch">Demo</a>
-      <a href="#modes">Teach &amp; replay</a>
-      <a href="#play">Google Play</a>
-      <a href="#savings">Measured</a>
+      <a href="#copies">How it works</a>
+      <a href="#run">MCP and Playwright</a>
+      <a href="#measured">Results</a>
       <a href="#faq">FAQ</a>
-      <a href="https://github.com/OthmaneBlial/FreeComputerUse">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
-    <a class="header-cta" href="#start">Get started <span aria-hidden="true">↓</span></a>
+    <a class="button" href="https://github.com/OthmaneBlial/FreeComputerUse">Star on GitHub</a>
   </header>
 
   <main id="main">
-    <section class="home-hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span></span> OPEN SOURCE · RUNS ON YOUR MACHINE · PLAYWRIGHT</p>
-        <h1 id="hero-title">Teach it once.<br><em>Replay it without the model.</em></h1>
-        <p class="hero-lead">FreeComputerUse is a browser agent that runs Playwright on your computer. Give it a goal with the model you choose, or show it a task once. It saves the steps as a procedure, replays them locally, calls the model only to repair what changed, and asks you before anything is submitted.</p>
-        <div class="hero-buttons">
-          <a class="button-primary" href="#watch">Watch the film <span aria-hidden="true">↓</span></a>
-          <a class="button-quiet" href="https://github.com/OthmaneBlial/FreeComputerUse#install">Read the quick start <span aria-hidden="true">↗</span></a>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="plate you-plate">
+        <div class="wrap hero-copy">
+          <h1 id="hero-title">Teach it once.</h1>
+          <div>
+            <p>Do a web task in front of FreeComputerUse one time. It saves the steps, and the next runs happen on your computer without paying a model to work them out again.</p>
+            <div class="command"><code id="demo-command">npx free-computer-use demo</code><button type="button" data-copy="demo-command">Copy</button></div>
+            <p class="small">No API key, no account, no clone. Needs Node.js 22.13+ and Chrome.<!-- npm-pending --> npm still serves 0.2.23, without the demo: until 0.3.0 is there, use the <a href="https://github.com/OthmaneBlial/FreeComputerUse#readme">command in the README</a>.<!-- /npm-pending --></p>
+          </div>
         </div>
-        <p class="hero-caption"><a href="#start"><strong>TRY IT WITHOUT A KEY</strong> The demo replays a procedure on a simulator that runs on your computer.</a></p>
       </div>
-
-      <div class="run-card" aria-label="Illustration of a saved procedure found from a French request">
-        <div class="run-top"><div><i></i><i></i><i></i></div><span>FREECOMPUTERUSE / PROCEDURE</span><b>ON YOUR MACHINE</b></div>
-        <div class="run-goal"><span>REQUEST</span><strong>Publie la version 1.5 de l'app "Snake Arena" avec ./build/snake-1.5.aab</strong></div>
-        <ol class="run-steps">
-          <li class="step-done"><span class="step-index">01</span><span><b>Found a saved procedure</b><small>Publish a Play production release</small></span><i>✓</i></li>
-          <li class="step-done"><span class="step-index">02</span><span><b>Read app, version and bundle</b><small>Asked only for the release notes</small></span><i>✓</i></li>
-          <li class="step-current"><span class="step-index">03</span><span><b>Replay the saved steps</b><small>11 browser actions · 0 model calls</small></span><i>•••</i></li>
-          <li><span class="step-index">04</span><span><b>Ask before submitting</b><small>Save and publish · Send changes for review</small></span></li>
-        </ol>
-        <div class="run-footer"><span><i></i> MODEL ONLY FOR REPAIRS</span><span>LOCAL PLAY CONSOLE SIMULATOR</span></div>
-        <div class="run-stamp"><span>YOU</span><strong>APPROVE</strong></div>
-      </div>
-
-      <div class="hero-proof" aria-label="Product principles">
-        <div><span>01</span><b>Runs locally</b><small>Playwright drives a browser on your machine</small></div>
-        <div><span>02</span><b>Zero-call replays</b><small>A saved procedure needs no model when the page still matches</small></div>
-        <div><span>03</span><b>You approve what matters</b><small>New sites and sensitive steps ask on every run</small></div>
-      </div>
-    </section>
-
-    <section class="film-section" id="watch" aria-labelledby="film-title">
-      <div class="film-heading">
-        <div><p class="eyebrow">65 SECONDS · REAL DASHBOARD RECORDING · ENGLISH VOICE AND CAPTIONS</p><h2 id="film-title">Teach it once.<br><em>Then just ask.</em></h2><p>One real session on the local Play Console simulator: record the task, ask for it in French, replay it, then let the site rename a button and repair that one step.</p></div>
-        <span class="film-index">MODEL CALLS<br><b>0</b></span>
-      </div>
-      <div class="film-layout">
-        <div class="video-frame">
-          <div class="video-label"><span><i></i> THE FILM</span><span>SPEED-UPS ARE LABELLED</span></div>
-          <video controls playsinline preload="metadata" poster="media/film-poster.jpg" aria-label="FreeComputerUse learns a release task, replays it from a French request and repairs one renamed button">
-            <source src="media/freecomputeruse-film.mp4" type="video/mp4">
-            Your browser does not support this video. <a href="media/freecomputeruse-film.mp4">Open the film</a>.
-          </video>
-          <div class="video-caption"><span>Every number on screen comes from the recorded run.</span><a href="https://github.com/OthmaneBlial/FreeComputerUse/blob/main/scripts/capture-launch-video.ts">How it was recorded ↗</a></div>
-        </div>
-        <aside class="film-facts" aria-label="Recorded results">
-          <div><span>01 / REPLAY</span><b>0 model calls</b><p>The French request ran 9 browser actions and stopped 3 times for approval.</p></div>
-          <div><span>02 / REPAIR</span><b>1 step repaired</b><p>After the button was renamed, the run used 2 model calls and saved version 2.</p></div>
-          <div><span>03 / NEXT RUN</span><b>0 again</b><p>The saved fix worked on the following run, with no model call.</p></div>
-          <a href="lab/media/procedure-demo.mp4">Watch an uncut session in real time <span aria-hidden="true">↗</span></a>
-        </aside>
-      </div>
-      <div class="film-more">
-        <div>
-          <p class="eyebrow">AN OPEN-ENDED TASK, PLANNED BY A MODEL</p>
-          <h3>Six pages of evidence, one checked brief.</h3>
-          <p>DeepSeek Flash plans a synthetic incident investigation: filter the alerts, read the timeline, metrics, deployments and runbook, then fill in and download a brief. 19 browser actions, 9 model calls, 28,680 tokens. Nothing is rolled back and no one is contacted. One recorded run, not a success rate.</p>
-        </div>
-        <div class="video-frame">
-          <video controls playsinline preload="none" poster="lab/media/incident-poster.jpg" aria-label="FreeComputerUse investigating synthetic incident INC-204">
-            <source src="lab/media/incident-demo.mp4" type="video/mp4">
-            Your browser does not support this video. <a href="lab/media/incident-demo.mp4">Open the recording</a>.
-          </video>
+      <div class="plate machine-plate">
+        <div class="wrap">
+          <div class="film" id="watch">
+            <video controls playsinline preload="metadata" poster="media/film-poster.jpg" aria-label="FreeComputerUse learns a release task, replays it and repairs one renamed button">
+              <source src="media/freecomputeruse-film.mp4" type="video/mp4">
+              Your browser does not support this video. <a href="media/freecomputeruse-film.mp4">Open the film</a>.
+            </video>
+          </div>
+          <div class="hero-result">
+            <h2>It repeats it.</h2>
+            <dl>
+              <div><dt>model calls in a replay</dt><dd>0</dd></div>
+              <div><dt>model calls to repair a renamed button</dt><dd>2</dd></div>
+              <div><dt>model calls in the run after that</dt><dd>0</dd></div>
+            </dl>
+          </div>
+          <p class="small">Numbers from the recorded session in the film, on a local Play Console simulator. It is not Google software. <a href="https://github.com/OthmaneBlial/FreeComputerUse/blob/main/scripts/capture-launch-video.ts">How it was recorded</a></p>
         </div>
       </div>
     </section>
 
-    <section class="how-section page-section" id="modes" aria-labelledby="modes-title">
-      <div class="section-heading">
-        <p class="eyebrow">THREE WAYS TO WORK</p>
-        <h2 id="modes-title">Let it explore.<br><em>Or show it once.</em></h2>
-        <p>Start with a goal and a model. When a task repeats, save it as a procedure with named values, so later runs replay locally and cost nothing.</p>
+    <section class="wrap section" id="copies" aria-labelledby="copies-title">
+      <div class="lead">
+        <h2 id="copies-title">One original, as many copies as you need</h2>
+        <p>What you did becomes a list of steps. The parts that change each time, like a file or a note, become values it asks for.</p>
       </div>
-      <div class="how-grid">
-        <article><span>01 / AUTONOMOUS</span><h3>Give it a goal</h3><p>It reads the page structure, asks your model for a small batch of typed actions, runs them and checks the result. Screenshots are an opt-in fallback.</p></article>
-        <article><span>02 / TEACH ME</span><h3>Show or write the steps</h3><p>Record what you do in the browser, write the steps in English or French, or keep a run the model completed. Passwords and files become values, never stored.</p></article>
-        <article><span>03 / SMART REPLAY</span><h3>Replay, repair one step</h3><p>Saved alternatives are tried first. If a button was renamed, the model repairs that step only, and the fix is saved as a new version.</p></article>
-        <article><span>04 / WHEN STUCK</span><h3>It asks you to show it</h3><p>A step that still fails can pause the run. Do it yourself in the live browser and resume: your action is saved with the next version.</p></article>
+      <div class="sheets">
+        <article class="sheet original">
+          <h3>You, once</h3>
+          <ol>
+            <li>Open <b>Snake Arena</b></li>
+            <li>Click Test and release, then Production</li>
+            <li>Click Create new release</li>
+            <li>Upload <b>snake-1.4.aab</b></li>
+            <li>Type the notes: <b>Bug fixes</b></li>
+            <li>Click Save and publish</li>
+          </ol>
+        </article>
+        <article class="sheet copy">
+          <h3>The machine, every time after</h3>
+          <ol>
+            <li>Open <b>Snake Arena</b></li>
+            <li>Click Test and release, then Production</li>
+            <li>Click Create new release</li>
+            <li>Upload <b>snake-1.5.aab</b></li>
+            <li>Type the notes: <b>New levels</b></li>
+            <li class="stop">Stop, and wait for your approval</li>
+          </ol>
+        </article>
       </div>
-      <p class="how-note"><span aria-hidden="true">↳</span> Requests in other words or another language find the right procedure and fill in its values. Run it from the dashboard, from <a href="https://github.com/OthmaneBlial/FreeComputerUse/blob/main/docs/MCP.md">Claude Code, Codex or Cursor over MCP</a>, or <a href="https://github.com/OthmaneBlial/FreeComputerUse/blob/main/docs/TEACH.md#export-to-playwright">export it as a Playwright script</a>. <a href="https://github.com/OthmaneBlial/FreeComputerUse/blob/main/docs/TEACH.md">How teaching works</a>.</p>
+      <div class="ways">
+        <div><h3>Four ways to teach</h3><p>Press Teach me and do the task. Write the steps in plain words. Keep a run that a model completed. Or, when a step fails, do that one step yourself.</p></div>
+        <div><h3>When the page changes</h3><p>It tries the other labels it knows. If none match, your model repairs that step only, and the fix is saved as a new version that you can undo.</p></div>
+        <div><h3>When it matters</h3><p>Publishing, paying and deleting wait for you on every run. A recording is never a standing approval.</p></div>
+      </div>
+      <p class="more"><a href="https://github.com/OthmaneBlial/FreeComputerUse/blob/main/docs/TEACH.md">Read the teaching guide</a></p>
     </section>
 
-    <section class="play-section page-section" id="play" aria-labelledby="play-title">
-      <div>
-        <div class="section-heading">
-          <p class="eyebrow">THE FLAGSHIP PROCEDURE</p>
-          <h2 id="play-title">A Google Play release.<br><em>Without surprises.</em></h2>
-          <p>Upload a bundle, add the release notes and send the release for review. The steps work on the English and French console, and every run stops for you where it matters.</p>
+    <section class="run" id="run" aria-labelledby="run-title">
+      <div class="wrap section">
+        <div class="lead">
+          <h2 id="run-title">Run it from where you already work</h2>
+          <p>Use the dashboard, give the task to your coding agent, or take the script and leave.</p>
         </div>
-        <ul class="play-list">
-          <li><b>You sign in</b>It never types your Google password, never answers 2-Step Verification and never solves a CAPTCHA. On a sign-in page it pauses for you.</li>
-          <li><b>You approve the submission</b>Save and publish and Send changes for review ask every time, with the release summary in the prompt. A recording is never a standing approval.</li>
-          <li><b>"In review" is not "published"</b>The run reports what the console says. Google still reviews the release.</li>
-          <li><b>Several accounts, blocking errors</b>A value can pick the developer account. When the console refuses a submission, the run fails and quotes the console's message.</li>
-        </ul>
-      </div>
-      <div class="code-card">
-        <pre class="terminal"><span>WRITTEN STEPS · PASTE INTO "WRITE STEPS"</span><code id="play-steps">open http://127.0.0.1:3000/play/console
-require "All apps" | "Toutes les applications"
-click "View app: {{params.app}}" | "Afficher l'application: {{params.app}}"
-click button "Test and release" | button "Tester et publier"
-click "Production"
-click button "Create new release" | button "Créer une release"
-upload {{params.bundle}} to "Upload app bundle" | "Importer un app bundle"
-wait for "({{params.version}})" (timeout 20s)
-type "{{params.notes}}" into field "Release notes" | field "Notes de version"
-click "Next" | "Suivant"
-click "Save and publish" | "Enregistrer et publier" (sensitive)
-click "Send changes for review" | "Envoyer les modifications pour examen"
-expect "In review" | "En cours d'examen"</code><small>Runs against the local simulator in <b>src/demo/playConsole.ts</b>, which is not Google software.</small></pre>
-        <button class="copy-button" type="button" data-copy="play-steps">Copy steps</button>
-        <p class="status-note"><b>Tested on:</b> the local simulator, in English and French, with several accounts and a blocking policy error. On the real Play Console, only the signed-out start was checked on 25 October 2026: the run paused, with no action and no model call. <a href="https://github.com/OthmaneBlial/FreeComputerUse/blob/main/docs/GOOGLE_PLAY.md">Full walkthrough</a>.</p>
+        <div class="run-grid">
+          <div>
+            <h3>Claude Code, Codex or Cursor</h3>
+            <p>Your agent can list what you taught and run it with new values. Approvals still come to you. <a href="https://github.com/OthmaneBlial/FreeComputerUse/blob/main/docs/MCP.md">MCP setup and limits</a></p>
+            <div class="code"><pre><code id="mcp-command">claude mcp add free-computer-use \
+  --env FCU_BROWSER_CHANNEL=chrome \
+  --env FCU_DATA_DIR="$HOME/.free-computer-use" \
+  -- npx -y free-computer-use mcp</code></pre><button type="button" data-copy="mcp-command">Copy</button></div>
+          </div>
+          <div>
+            <h3>A Playwright script</h3>
+            <p>Export a procedure as code you can read, edit and run on its own. It holds no passwords or saved values. <a href="https://github.com/OthmaneBlial/FreeComputerUse/blob/main/docs/TEACH.md#export-to-playwright">Export to Playwright</a></p>
+            <div class="code"><pre><code id="export-command">free-computer-use procedures export &lt;id&gt; \
+  --playwright --out release.mjs
+
+node release.mjs</code></pre><button type="button" data-copy="export-command">Copy</button></div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="savings-section page-section" id="savings" aria-labelledby="savings-title">
-      <div class="section-heading models-heading">
-        <p class="eyebrow">MEASURED ON 25 OCTOBER 2026 · LOCAL PLAY CONSOLE SIMULATOR</p>
-        <h2 id="savings-title">Pay for the first run.<br><em>Replays are free.</em></h2>
-        <p>The same release, nine times: explore, replay, change the UI, switch to French and back. A run counts only if the simulator holds the new version in review.</p>
+    <section class="wrap section" id="measured" aria-labelledby="measured-title">
+      <div class="lead">
+        <h2 id="measured-title">Pay for the first run, not for the repeats</h2>
+        <p>Measured on 25 October 2026 with DeepSeek Flash: the same release on the local simulator, in three trials. A run counts only if the simulator holds the new version in review.</p>
       </div>
-      <div class="bench-cards">
-        <article><span>DEEPSEEK FLASH · 3 TRIALS</span><b>27 / 27</b><p>runs correct, 18 to 20 model calls and $0.0052 to $0.0057 per nine-run trial</p></article>
-        <article><span>CLAUDE CODE · OPUS 5.5</span><b>9 / 9</b><p>runs correct, 20 model calls in total, through a Claude subscription</p></article>
-        <article><span>CODEX CLI · GPT-6.1-SOL</span><b>9 / 9</b><p>runs correct, 24 model calls in total, through a ChatGPT plan</p></article>
-      </div>
-      <div class="table-wrap">
-        <table class="bench-table">
-          <caption>DeepSeek Flash, three trials. Each cell lists the trials in order.</caption>
-          <thead><tr><th scope="col">Run</th><th scope="col">Interface</th><th scope="col" class="num">Model calls</th><th scope="col" class="num">Tokens</th></tr></thead>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Benchmark results">
+        <table>
+          <thead><tr><th scope="col">Run</th><th scope="col" class="num">Correct</th><th scope="col" class="num">Model calls</th><th scope="col" class="num">Tokens</th></tr></thead>
           <tbody>
-            <tr><td>1. First run, the model explores</td><td>English</td><td class="num">9, 8, 8</td><td class="num">19,521 · 17,360 · 17,433</td></tr>
-            <tr class="zero"><td>2. Replay with new values</td><td>English</td><td class="num">0, 0, 0</td><td class="num">0</td></tr>
-            <tr><td>3. Replay after a UI change</td><td>Renamed buttons</td><td class="num">3, 4, 4</td><td class="num">6,456 · 8,839 · 8,786</td></tr>
-            <tr class="zero"><td>4. Replay again</td><td>Renamed buttons</td><td class="num">0, 0, 0</td><td class="num">0</td></tr>
-            <tr><td>5. First run in French</td><td>French</td><td class="num">6, 8, 7</td><td class="num">13,970 · 18,613 · 16,085</td></tr>
-            <tr class="zero"><td>6 to 9. French, English, French, English</td><td>Both</td><td class="num">0</td><td class="num">0</td></tr>
+            <tr><th scope="row">First run, the model explores</th><td class="num">3 of 3</td><td class="num">8 to 9</td><td class="num">17,360 to 19,521</td></tr>
+            <tr class="zero"><th scope="row">Replay with new values</th><td class="num">3 of 3</td><td class="num">0</td><td class="num">0</td></tr>
+            <tr><th scope="row">Replay after buttons were renamed</th><td class="num">3 of 3</td><td class="num">3 to 4</td><td class="num">6,456 to 8,839</td></tr>
+            <tr class="zero"><th scope="row">Replay again</th><td class="num">3 of 3</td><td class="num">0</td><td class="num">0</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="model-note"><span aria-hidden="true">i</span> One task on one simulator, a small sample. Claude Code and Codex count the CLI's own instructions as input, so their token totals are larger. <a href="https://github.com/OthmaneBlial/FreeComputerUse/blob/main/docs/BENCHMARKS.md#procedures-and-token-savings">Method, raw results and limits</a>.</p>
+      <p class="more">A first run took about 46 seconds, a replay under 3. Claude Code and Codex completed the same benchmark. It is one task on one simulator, so it does not predict other websites. <a href="https://github.com/OthmaneBlial/FreeComputerUse/blob/main/docs/BENCHMARKS.md#procedures-and-token-savings">All nine runs, the method and the failures</a></p>
     </section>
 
-    <section class="models-section page-section" id="models" aria-labelledby="models-title">
-      <div class="section-heading models-heading">
-        <p class="eyebrow">YOUR MODEL, YOUR BILL</p>
-        <h2 id="models-title">Bring a key.<br><em>Or a subscription.</em></h2>
-        <p>Pick a provider per task. Keys go to the macOS Keychain or a private file. Retries, fallback providers and escalation to a stronger model are built in.</p>
-      </div>
-      <div class="provider-grid">
-        <article class="provider-card provider-wide">
-          <div class="provider-label"><span>01</span> API KEY</div>
-          <h3>Connect a model API</h3>
-          <p>Claude (default <code>claude-opus-5-5</code>), DeepSeek, OpenAI, or any OpenAI-compatible endpoint.</p>
-          <div class="provider-tags"><span class="live">DeepSeek · live-tested</span><span>Claude API</span><span>OpenAI</span><span>xAI</span><span>Gemini</span><span>Mistral</span><span>OpenRouter</span></div>
-          <small>The Claude and OpenAI API routes have contract tests but no live run yet: no key was available. <code>agent providers test &lt;id&gt;</code> sends one real request to check yours.</small>
-        </article>
-        <article class="provider-card subscription-card">
-          <div class="provider-label"><span>02</span> SIGNED-IN CLI</div>
-          <h3>Use a subscription</h3>
-          <p>Sign in with the provider's CLI, then pick its route. Both were run live on the benchmark above.</p>
-          <div class="subscription-options"><div><b>Claude Pro / Max</b><span>Claude Code 2.1.310+ · live</span></div><div><b>ChatGPT plan</b><span>Codex CLI · live</span></div></div>
-          <small>A subscription uses that plan's own limits. Slow CLI calls are retried once; <code>FCU_CLI_TIMEOUT_MS</code> raises the 60 s limit.</small>
-        </article>
-      </div>
-      <p class="model-note"><span aria-hidden="true">i</span> Dated evidence for every route is in the <a href="https://github.com/OthmaneBlial/FreeComputerUse/blob/main/docs/SUPPORT_MATRIX.md">support matrix</a>. Setup: <a href="https://github.com/OthmaneBlial/FreeComputerUse/blob/main/docs/PROVIDERS.md">provider guide</a>. MCP hosts can drive it too: <a href="https://github.com/OthmaneBlial/FreeComputerUse/blob/main/docs/MCP.md"><code>agent mcp</code></a>.</p>
-    </section>
-
-    <section class="how-section page-section" id="keyless" aria-labelledby="keyless-title">
-      <div class="section-heading">
-        <p class="eyebrow">NO PROVIDER REQUIRED</p>
-        <h2 id="keyless-title">Try it first.<br><em>No model key needed.</em></h2>
-        <p>These narrow page-reading jobs run locally with zero model calls. Open-ended tasks need a configured model.</p>
-      </div>
-      <div class="how-grid">
-        <article><span>01 / PAGE TEXT</span><h3>Read the page</h3><p>Extract the visible text of the current page. Goal: “Read the page”.</p></article>
-        <article><span>02 / LINK LIST</span><h3>Extract the links</h3><p>Collect visible link labels and URLs. Goal: “Extract the links”.</p></article>
-        <article><span>03 / BOUNDED LINKS</span><h3>Choose a limit</h3><p>Extract the first N links and check the count. Goal: “Extract the first 5 links”.</p></article>
-        <article><span>04 / PRACTICE DATA</span><h3>Try the sample table</h3><p>Extract three synthetic revenue rows from the <a href="lab/reports.html">practice page</a>.</p></article>
-      </div>
-    </section>
-
-    <section class="library-section page-section" id="library" aria-labelledby="library-title">
-      <div class="library-intro">
-        <div><p class="eyebrow">START WITH A REAL GOAL</p><h2 id="library-title">A task library for<br><em>work worth automating.</em></h2></div>
-        <p>Copy a goal into your local workspace. Browse read-only research tasks or switch to synthetic workflows for practice. Source checks and agent trials are labelled separately.</p>
-      </div>
-      <div class="library-toolbar">
-        <div class="tab-row" id="example-tabs" role="tablist" aria-label="Example type">
-          <button id="real-tab" role="tab" aria-selected="true" aria-controls="task-list" tabindex="0">Real websites</button>
-          <button id="practice-tab" role="tab" aria-selected="false" aria-controls="task-list" tabindex="-1">Practice workflows</button>
+    <section class="approve" aria-labelledby="approve-title">
+      <div class="wrap section">
+        <h2 id="approve-title">The browser stays yours</h2>
+        <div class="approve-grid">
+          <p>The browser, its profile, your history and downloads stay on your computer. Your goal and the page context needed to plan go to the model provider you choose. The model cannot run shell commands or JavaScript.</p>
+          <ul>
+            <li>Asks before each new website</li>
+            <li>Asks before sensitive steps, on every run</li>
+            <li>Pauses for CAPTCHAs and two-step sign-in, and never tries to solve them</li>
+            <li>Never saves a password in a procedure or an export</li>
+          </ul>
         </div>
-        <div class="filter-row" aria-label="Task categories">
-          <button aria-pressed="true" data-category="all">All tasks</button>
+        <p class="small">Sensitive steps are found with rules, so a deceptive page can be missed. Local data is not encrypted. Ultra mode is opt-in and skips approvals. Read the <a href="https://github.com/OthmaneBlial/FreeComputerUse/blob/main/SECURITY.md">security boundaries</a> before using personal accounts.</p>
+      </div>
+    </section>
+
+    <section class="wrap section models" id="models" aria-labelledby="models-title">
+      <div class="lead">
+        <h2 id="models-title">Bring the model you already pay for</h2>
+        <p>You only need one for new tasks and repairs.</p>
+      </div>
+      <dl class="model-list">
+        <div><dt>Tested on real runs</dt><dd>DeepSeek API, Claude Pro or Max through Claude Code, ChatGPT plans through Codex</dd></div>
+        <div><dt>Contract tests only so far</dt><dd>Claude API, OpenAI API, xAI, Gemini, Mistral, OpenRouter and other OpenAI-compatible APIs</dd></div>
+      </dl>
+      <p class="more"><a href="https://github.com/OthmaneBlial/FreeComputerUse/blob/main/docs/PROVIDERS.md">Provider guide</a></p>
+    </section>
+
+    <section class="wrap section" id="library" aria-labelledby="library-title">
+      <div class="lead">
+        <h2 id="library-title">Goals to copy</h2>
+        <p>Paste one into the dashboard. Each says whether an agent has completed it or only its sources were checked.</p>
+      </div>
+      <div class="library-tools">
+        <div class="tabs" id="example-tabs" role="tablist" aria-label="Example type">
+          <button id="real-tab" role="tab" aria-selected="true" aria-controls="task-list" tabindex="0">Real websites</button>
+          <button id="practice-tab" role="tab" aria-selected="false" aria-controls="task-list" tabindex="-1">Practice site</button>
+        </div>
+        <div class="filters" role="group" aria-label="Task categories">
+          <button aria-pressed="true" data-category="all">All</button>
           <button aria-pressed="false" data-category="developer">Developer</button>
           <button aria-pressed="false" data-category="research">Research</button>
           <button aria-pressed="false" data-category="everyday">Everyday</button>
         </div>
       </div>
-      <div class="task-grid" id="task-list" role="tabpanel" aria-label="Task examples"></div>
-      <details class="lab-links"><summary>Explore focused browser checks</summary><p>The original small pages remain available for checking individual interactions.</p><div class="legacy-links"><a href="lab/catalogue.html">Product catalogue</a><a href="lab/wizard.html">Travel wizard</a><a href="lab/invoices.html">Invoice</a><a href="lab/reports.html">Dashboard</a><a href="lab/settings.html">Preferences</a><a href="lab/dynamic.html">Dynamic controls</a><a href="lab/frame.html">Iframe</a><a href="lab/session-login.html">Session</a><a href="lab/tabs.html">Tabs</a></div></details>
+      <div class="task-list" id="task-list" role="tabpanel" aria-labelledby="real-tab"></div>
     </section>
 
-    <section class="control-section" aria-labelledby="control-title">
-      <div class="control-inner">
-        <div><p class="eyebrow">SAFETY YOU CAN SEE</p><h2 id="control-title">The browser stays yours.</h2><p>Execution, browser profiles, history and downloads stay on your machine. The goal and the page context needed to plan go to the provider you chose. The model cannot run shell commands or arbitrary JavaScript.</p></div>
-        <ul><li>Approve each new website</li><li>Confirm sensitive steps on every run</li><li>No CAPTCHA solving, no 2-Step Verification bypass</li><li>Keys in the Keychain; secret values never saved in procedures or exports</li><li><span>Screenshots only with <code>FCU_VISION=1</code>, form fields masked</span></li></ul>
-      </div>
-      <p class="control-footnote">Sensitive-step detection relies on heuristics and cannot recognise every deceptive page. Local data is not encrypted and does not expire on its own. Normal mode blocks private and reserved network addresses unless you approve them; ultra mode is opt-in and skips those checks. Read the <a href="https://github.com/OthmaneBlial/FreeComputerUse/blob/main/SECURITY.md">security boundaries</a> and <a href="https://github.com/OthmaneBlial/FreeComputerUse/blob/main/docs/LOCAL_DATA.md">local data</a> before using personal data.</p>
-    </section>
-
-    <section class="faq-section page-section" id="faq" aria-labelledby="faq-title">
-      <div class="faq-heading">
-        <p class="eyebrow">COMMON QUESTIONS</p>
-        <h2 id="faq-title">Know the limits.<br><em>Keep control.</em></h2>
-        <p>Short, evidence-based answers before you connect an account or open a site.</p>
-      </div>
-      <div class="faq-list">
-        <details>
-          <summary>How is it different from browser-use, Stagehand or Playwright?</summary>
-          <p>It is made for repeating your own web tasks: teach by doing, replay on your machine without a model, repair one step, approve what matters. The others fit open-ended tasks, products you are coding and test suites better. See the <a href="https://github.com/OthmaneBlial/FreeComputerUse#compared-with-other-tools">sourced comparison</a>.</p>
-        </details>
-        <details>
-          <summary>Will it publish my app to Google Play by itself?</summary>
-          <p>No. You sign in, and Save and publish and Send changes for review ask you on every run. The procedure ends when the release is in review, which is not published. On the real console, only the signed-out start has been checked so far.</p>
-        </details>
-        <details>
-          <summary>Which models have live evidence?</summary>
-          <p>DeepSeek Flash (API), Claude Opus 5.5 through Claude Code, and <code>gpt-6.1-sol</code> through Codex CLI each completed the nine-run procedure benchmark. The Claude and OpenAI API routes have contract tests only. See the <a href="https://github.com/OthmaneBlial/FreeComputerUse/blob/main/docs/SUPPORT_MATRIX.md">dated support matrix</a>.</p>
-        </details>
-        <details>
-          <summary>What has been verified, and on what?</summary>
-          <p>The full local gate (TypeScript, 221 tests, build, credential scan, dependency audit) passed on 25 October 2026 on macOS 26.6 with Node 25.9.0 and Chrome 155. Windows, Linux and other browser builds are unverified, and no result predicts success on arbitrary websites.</p>
-        </details>
+    <section class="wrap section faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <div>
+        <details><summary>Is it really free?</summary><p>Yes. It is MIT licensed with no paid tier. If you use a model API, you pay its provider, and replays that need no repair call no model.</p></details>
+        <details><summary>How is it different from browser-use, Stagehand or Playwright?</summary><p>It is made for repeating your own web tasks: teach by doing, replay on your computer, repair one step. The others fit open-ended tasks, products you are coding and test suites better. The README has a <a href="https://github.com/OthmaneBlial/FreeComputerUse#compared-with-other-tools">comparison with sources</a>.</p></details>
+        <details><summary>Will it publish my app to Google Play by itself?</summary><p>No. You sign in, and the two publishing steps ask you on every run. The full release was tested on the local simulator; on the real console, only the signed-out start was checked. <a href="https://github.com/OthmaneBlial/FreeComputerUse/blob/main/docs/GOOGLE_PLAY.md">Google Play walkthrough</a></p></details>
+        <details><summary>Does it work on Windows and Linux?</summary><p>It has been tested on macOS with Chrome. Windows and Linux are unverified, and <a href="https://github.com/OthmaneBlial/FreeComputerUse/issues">reports are welcome</a>.</p></details>
       </div>
     </section>
 
-    <section class="start-section page-section" id="start" aria-labelledby="start-title">
-      <div class="start-copy"><p class="eyebrow">GET RUNNING LOCALLY</p><h2 id="start-title">See it work first.<br><em>No key, no clone.</em></h2><p>Requires Node.js 22.13+ and Google Chrome. The demo opens the dashboard, replays a saved procedure on a local simulator and deletes its data when you stop it. Add a model key or a signed-in CLI later, for open-ended work and repairs.</p><a class="button-primary" href="https://github.com/OthmaneBlial/FreeComputerUse#install">Open setup instructions <span aria-hidden="true">↗</span></a></div>
-      <div class="code-card">
-        <pre class="terminal"><span>01 / TERMINAL</span><code id="start-commands"># The demo
-npx free-computer-use demo
-
-# Your own tasks
-npm install --global free-computer-use
-FCU_BROWSER_CHANNEL=chrome free-computer-use ui</code><small>The dashboard opens at <b>http://127.0.0.1:4318</b><!-- npm-pending --><br>npm still serves 0.2.23, without the demo. Until 0.3.0 is there, use the <a href="https://github.com/OthmaneBlial/FreeComputerUse#readme">release command in the README</a>.<!-- /npm-pending --></small></pre>
-        <button class="copy-button" type="button" data-copy="start-commands">Copy commands</button>
+    <section class="plate you-plate start" id="start" aria-labelledby="start-title">
+      <div class="wrap hero-copy">
+        <h2 id="start-title">Show it something you are tired of doing</h2>
+        <div>
+          <div class="command"><code id="install-command">npm install --global free-computer-use</code><button type="button" data-copy="install-command">Copy</button></div>
+          <div class="command"><code id="ui-command">FCU_BROWSER_CHANNEL=chrome free-computer-use ui</code><button type="button" data-copy="ui-command">Copy</button></div>
+          <p class="small">The dashboard opens at http://127.0.0.1:4318. <a href="https://github.com/OthmaneBlial/FreeComputerUse/blob/main/docs/INSTALL.md">Install guide</a></p>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer"><a class="footer-brand" href="#top">FreeComputerUse<span> /</span></a><span>Free, open-source browser automation built with TypeScript and Playwright.</span><div><a href="#faq">FAQ</a><a href="https://github.com/OthmaneBlial/FreeComputerUse/blob/main/CHANGELOG.md">Changelog ↗</a><a href="https://github.com/OthmaneBlial/FreeComputerUse">GitHub ↗</a><a href="https://github.com/OthmaneBlial/FreeComputerUse/blob/main/LICENSE">MIT License</a></div></footer>
+  <footer><div class="wrap">
+    <span>FreeComputerUse is open source under the MIT License.</span>
+    <nav aria-label="Footer"><a href="https://github.com/OthmaneBlial/FreeComputerUse">GitHub</a><a href="https://github.com/OthmaneBlial/FreeComputerUse/blob/main/CHANGELOG.md">Changelog</a><a href="lab/index.html">Practice site</a></nav>
+  </div></footer>
   <div id="toast" class="toast" role="status" hidden></div>
 </body>
 </html>

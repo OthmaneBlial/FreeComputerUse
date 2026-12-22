@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- New identity: a new logo, palette and typeface across the dashboard, the
+  exported report, the website and the practice site. Red marks what you do,
+  blue what the machine repeats.
 - Clicking a link while teaching or in manual control no longer shows a
   navigation error in the dashboard.
 

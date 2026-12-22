@@ -9,10 +9,10 @@ npx free-computer-use demo
 ```
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/free-computer-use"><img alt="npm version" src="https://img.shields.io/npm/v/free-computer-use?style=flat-square&labelColor=18251f&color=c4e967"></a>
-  <a href="https://github.com/OthmaneBlial/FreeComputerUse/releases/latest"><img alt="Latest GitHub release" src="https://img.shields.io/github/v/release/OthmaneBlial/FreeComputerUse?style=flat-square&labelColor=18251f&color=c4e967"></a>
-  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-c4e967?style=flat-square&labelColor=18251f"></a>
-  <img alt="Node.js 22.13 or newer" src="https://img.shields.io/badge/Node.js-22.13%2B-c4e967?style=flat-square&labelColor=18251f">
+  <a href="https://www.npmjs.com/package/free-computer-use"><img alt="npm version" src="https://img.shields.io/npm/v/free-computer-use?style=flat-square&labelColor=15171c&color=2743d8"></a>
+  <a href="https://github.com/OthmaneBlial/FreeComputerUse/releases/latest"><img alt="Latest GitHub release" src="https://img.shields.io/github/v/release/OthmaneBlial/FreeComputerUse?style=flat-square&labelColor=15171c&color=2743d8"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-2743d8?style=flat-square&labelColor=15171c"></a>
+  <img alt="Node.js 22.13 or newer" src="https://img.shields.io/badge/Node.js-22.13%2B-2743d8?style=flat-square&labelColor=15171c">
 </p>
 
 The demo needs Node.js 22.13+ and Google Chrome. It opens the dashboard and replays a saved procedure on a small website that runs on your computer. There is no key, account, clone or `.env` file, and its data is deleted when you stop it.
@@ -39,28 +39,28 @@ FreeComputerUse saves the task as a **procedure**: readable steps with named val
 
 ## Teach and replay
 
-![The dashboard records a task, finds it again from a French request, replays it with zero model calls, then repairs one renamed button](docs/media/teach-and-replay.gif)
+![The dashboard records a task, finds it again from a new request, replays it with zero model calls, then repairs one renamed button](docs/media/teach-and-replay.gif)
 
 **1. Teach it** in any of four ways:
 
 | | |
 | --- | --- |
 | **Show it** | Press **Teach me** and do the task in the live browser. |
-| **Write it** | List the steps in plain English or French. |
+| **Write it** | List the steps in plain words. |
 | **Keep a run** | Save a task that a model completed. |
 | **Show one step** | When a step fails, do it yourself. Your action is saved. |
 
-**2. Ask for it** in other words, or in another language:
+**2. Ask for it** in other words:
 
 ```text
-Publie l'app "Snake Arena" en production avec ./build/snake-1.5.aab
+Publish the app "Snake Arena" to production with ./build/snake-1.5.aab
 ```
 
 It finds the procedure, reads the app and the file from the sentence, and asks only for what is missing.
 
 **3. Replay it.** Playwright runs the steps on your machine, and a check at the end confirms the result.
 
-The recording above is a real session on the bundled Play Console simulator, which is not Google software. The French request ran 9 browser actions with 0 model calls. After the site renamed a button, the next run used 2 model calls and repaired 1 step. The run after that was back to 0. [How it was recorded](scripts/capture-launch-video.ts) · [Teaching guide](docs/TEACH.md)
+The recording above is a real session on the bundled Play Console simulator, which is not Google software. That request ran 9 browser actions with 0 model calls. After the site renamed a button, the next run used 2 model calls and repaired 1 step. The run after that was back to 0. [How it was recorded](scripts/capture-launch-video.ts) · [Teaching guide](docs/TEACH.md)
 
 ## Features
 
@@ -160,9 +160,9 @@ Then ask: *"List my saved procedures and run the release one for Snake Arena."* 
 
 ## Measured
 
-The same release, nine times, on the local simulator: explore, replay, change the interface, switch to French and back. A run counts only if the simulator holds the new version in review.
+The same release, nine times, on the local simulator: explore, replay, change the interface, switch the interface language and back. A run counts only if the simulator holds the new version in review.
 
-| Model, 25 October 2026 | Correct runs | First run | After a UI change | First run in French | The other six replays |
+| Model, 25 October 2026 | Correct runs | First run | After a UI change | First run in another language | The other six replays |
 | --- | :---: | ---: | ---: | ---: | ---: |
 | DeepSeek Flash API, 3 trials | 27 of 27 | 8–9 calls | 3–4 calls | 6–8 calls | **0 calls** |
 | Claude Code, `claude-opus-5-5` | 9 of 9 | 9 calls | 4 calls | 7 calls | **0 calls** |
@@ -231,7 +231,7 @@ Sensitive-step detection uses rules and can miss a deceptive page. Local data is
 
 - Tested on macOS with Chrome. Windows and Linux are unverified; [reports are welcome](https://github.com/OthmaneBlial/FreeComputerUse/issues).
 - It does not solve CAPTCHAs or 2-Step Verification. It pauses so that you can.
-- Request matching understands English and French best.
+- Request matching is word-based, so an unusual wording may not find a procedure.
 - On the real Google Play Console, only the signed-out start was checked. The full release ran on the simulator.
 - Open-ended tasks can fail, and the results depend on the model and the site.
 

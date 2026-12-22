@@ -1,6 +1,6 @@
 # FreeComputerUse — roadmap de publication
 
-**État actualisé le 27 septembre 2026. Les 25 jalons initiaux sont terminés ; la maintenance continue. `v0.2.23` est la dernière release publiée sur npm et GitHub.** Son commit (`dc8416b`) passe 196/196 tests, les builds, le scan historique et l’audit npm sans vulnérabilité. Le paquet npm et l’asset GitHub correspondent octet pour octet au candidat contrôlé. Ce correctif masque les valeurs de transaction OAuth/OIDC, CSRF/XSRF et identifiant de session avant leur enregistrement ou leur transmission au fournisseur. La page Pages publique affiche `v0.2.23` et passe les vérifications de débordement aux quatre largeurs prévues. GitHub Actions reste désactivé à la demande du propriétaire ; l’onglet Releases ne conserve que l’entrée `v0.2.23`, tandis que les anciens tags restent présents. Consultez les [notes 0.2.23](release-notes/0.2.23.md), la [validation locale](docs/LOCAL_VALIDATION.md) et la [matrice de support](docs/SUPPORT_MATRIX.md) pour les preuves et limites.
+**État actualisé le 22 décembre 2026. Les 25 jalons initiaux sont terminés ; la maintenance continue. `v0.3.0` est la dernière release sur GitHub ; npm sert encore `0.2.23` en attendant la publication de 0.3.0.** GitHub Actions reste désactivé à la demande du propriétaire. Consultez le [changelog](CHANGELOG.md), la [validation locale](docs/LOCAL_VALIDATION.md) et la [matrice de support](docs/SUPPORT_MATRIX.md) pour les preuves et limites.
 
 ## Résumé de l’audit
 

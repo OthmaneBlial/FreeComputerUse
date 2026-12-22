@@ -6,11 +6,12 @@ function render(){
   $('task-list').replaceChildren();
   const ordered=mode==='real'?realTasks:[...practiceTasks].sort((a,b)=>Number(!!b.featured)-Number(!!a.featured));
   for(const task of ordered.filter(task=>category==='all'||task.category===category)){
-    const card=node('article',null,'task-card'+(task.featured?' featured':'')),top=node('div',null,'card-top'),symbol=node('span',task.symbol,'site-symbol'),badge=node('span',task.trial==='passed'?'AGENT TRIAL PASSED':task.trial==='failed'?'AGENT TRIAL FAILED':mode==='real'?'SOURCES VERIFIED':task.featured?'SIX-PAGE WORKFLOW':'SYNTHETIC PRACTICE','badge '+(task.featured?'featured':mode==='practice'||task.trial==='passed'?'practice':''));top.append(symbol,badge);card.append(top,node('span',task.site,'kicker'),node('h3',task.title),node('p',task.description));
-    const chips=node('div',null,'chips');for(const item of task.interactions)chips.append(node('span',item));card.append(chips,node('span',task.output,'task-output'));
-    const details=node('details',null,'card-details');details.append(node('summary','Goal, starting page & sources'),node('code',task.url),node('p',task.goal),node('p',task.note));
-    for(const [index,url] of task.sources.entries()){const link=node('a',`Source ${index+1} ↗`);link.href=url;link.target='_blank';link.rel='noopener noreferrer';details.append(link,document.createTextNode(' · '));}card.append(details);
-    const actions=node('div',null,'card-actions'),copy=node('button','Copy goal'),start=node('a','Open starting page ↗');copy.onclick=async()=>{try{await navigator.clipboard.writeText(task.goal);message('Goal copied. Paste it into “What should happen?” in your local workspace.');}catch{details.open=true;message('Copy the goal from the expanded details.');}};start.href=task.url;start.target='_blank';start.rel='noopener noreferrer';actions.append(copy,start);card.append(actions);$('task-list').append(card);
+    const card=node('article',null,'task'),meta=node('div',null,'meta');
+    meta.append(node('span',task.site),task.trial==='passed'?node('span','Completed by the agent','passed'):task.trial==='failed'?node('span','Agent run failed','failed'):node('span',mode==='real'?'Sources checked':'Practice data'));
+    card.append(meta,node('h3',task.title),node('p',task.description));
+    const details=node('details');details.append(node('summary','Goal and sources'),node('p',task.goal),node('code',task.url),node('p',task.note));
+    if(task.sources.length){const links=node('p');for(const [index,url] of task.sources.entries()){const link=node('a',`Source ${index+1}`);link.href=url;link.target='_blank';link.rel='noopener noreferrer';if(index)links.append(', ');links.append(link);}details.append(links);}
+    const actions=node('div',null,'task-actions'),copy=node('button','Copy goal'),start=node('a','Open the page');copy.type='button';copy.onclick=async()=>{try{await navigator.clipboard.writeText(task.goal);message('Goal copied. Paste it into “What should happen?” in your dashboard.');}catch{details.open=true;message('Copy the goal from the details.');}};start.href=task.url;start.target='_blank';start.rel='noopener noreferrer';actions.append(copy,start);card.append(details,actions);$('task-list').append(card);
   }
 }
 const tabs=[...document.querySelectorAll('[role="tab"]')];

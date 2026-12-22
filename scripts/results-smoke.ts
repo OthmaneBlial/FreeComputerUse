@@ -19,8 +19,8 @@ try{
   if(dashboard.getAgent()?.trace?.actions.length)throw new Error('The preparation cursor was only shown after an action');
   await browser.page.screenshot({path:'artifacts/ui/cursor-preparing.png'});
   const deadline=Date.now()+90000;
-  while(await browser.page.locator('#status').innerText()!=='COMPLETED'){
-    if(Date.now()>deadline||await browser.page.locator('#status').innerText()==='FAILED')throw new Error('The authored journey did not complete');
+  while(await browser.page.locator('#status').textContent()!=='COMPLETED'){
+    if(Date.now()>deadline||await browser.page.locator('#status').textContent()==='FAILED')throw new Error('The authored journey did not complete');
     if(await browser.page.locator('#approval').isVisible()){
       const pending=dashboard.getAgent()?.control.pending,action=(typeof pending?.action==='string'?JSON.parse(pending.action):pending?.action) as {type?:string;target?:{name?:string}}|undefined;
       if(action?.type==='click'&&action.target?.name==='Find journeys')await browser.page.getByRole('button',{name:'Approve action',exact:true}).click();

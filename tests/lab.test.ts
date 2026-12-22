@@ -31,9 +31,9 @@ test('styled lab contains sourced real tasks and eight complex browser-only work
   browser.page.on('pageerror',error=>errors.push(error.message));
   browser.page.on('console',message=>{if(message.type()==='error')errors.push(message.text());});
   try{
-    await browser.navigate(lab.url);assert.equal(await browser.page.locator('.task-card').count(),10);
-    await browser.page.getByRole('tab',{name:'Practice workflows'}).click();assert.equal(await browser.page.locator('.task-card').count(),8);
-    await browser.page.getByRole('button',{name:'Research & documents'}).click();assert.equal(await browser.page.locator('.task-card').count(),3);
+    await browser.navigate(lab.url);assert.equal(await browser.page.locator('.task').count(),10);
+    await browser.page.getByRole('tab',{name:'Practice site'}).click();assert.equal(await browser.page.locator('.task').count(),8);
+    await browser.page.getByRole('button',{name:'Research'}).click();assert.equal(await browser.page.locator('.task').count(),3);
     for(const width of [1440,390]){await browser.page.setViewportSize({width,height:900});assert(await browser.page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}
     assert.deepEqual(errors,[]);
     for(const scenario of complexScenarios){
