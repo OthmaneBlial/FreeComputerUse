@@ -126,7 +126,7 @@ try{
   await caption('7','Saved with its run history, ready for version 1.6');
   await pause(4000);
   if(errors.length)throw new Error(`Dashboard errors: ${JSON.stringify(errors)}`);
-  const evidence={task:'Play production release replayed from a French request',recording:'one continuous, unsped dashboard session',simulator:'fixtures/playConsole.ts (local, not Google software)',request,status:agent.trace.status,metrics:agent.trace.metrics,
+  const evidence={task:'Play production release replayed from a French request',recording:'one continuous, unsped dashboard session',simulator:'src/demo/playConsole.ts (local, not Google software)',request,status:agent.trace.status,metrics:agent.trace.metrics,
     approved:approved.map(reason=>reason.startsWith('Allow browser access')?'Simulator site access':reason.slice(0,80)),release:{versionCode:release.versionCode,status:release.status}};
   await writeFile(join(folder,'evidence.json'),JSON.stringify(evidence,null,2)+'\n');
   console.log(JSON.stringify({folder,evidence}));

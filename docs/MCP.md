@@ -2,10 +2,12 @@
 
 FreeComputerUse can run as a local Model Context Protocol server over `stdio`.
 It does not open an HTTP listener. A compatible MCP host starts the process and
-exposes four tools:
+exposes six tools:
 
 | Tool | Purpose |
 | --- | --- |
+| `list_procedures` | List saved procedures, or rank them against a request and read its parameter values locally. |
+| `run_procedure` | Replay one procedure with parameter values; the model is only called to repair a step. |
 | `start_task` | Start one user-requested task with the configured provider and normal safety policy. |
 | `inspect_page` | Read the latest observed page for a task; does not navigate or act. |
 | `follow_task` | Follow progress and receive a human approval request when needed; reports the verified result. |
@@ -19,6 +21,13 @@ has no `approve` tool. Missing, invalid, declined or expired responses reject
 the pending operation. Approval expires after ten minutes, and only one browser
 task can run at a time.
 
+`run_procedure` takes a procedure id and text values. The approval prompt shows
+the procedure name and every value, including the path of a file it would
+upload, so check them before you confirm. Procedures with a secret parameter
+are refused, because the value would pass through the host's model; run those
+from the dashboard or the terminal. Teach procedures in the dashboard with the
+same `FCU_DATA_DIR` so the server can find them.
+
 The host must support local `stdio` servers and form elicitation. Page content
 is untrusted. FreeComputerUse sends task/page context to the provider configured
 in its local environment; results also pass through the MCP host. Browser
@@ -28,10 +37,21 @@ untrusted host.
 
 ## Install from npm
 
-Install the published package globally:
+Claude Code, with procedures and history in one dedicated folder:
 
 ```sh
-npm install --global free-computer-use@0.2.13
+claude mcp add free-computer-use --env FCU_BROWSER_CHANNEL=chrome --env FCU_DATA_DIR="$HOME/.free-computer-use" -- npx -y free-computer-use mcp
+```
+
+Teach procedures into the same folder with
+`FCU_BROWSER_CHANNEL=chrome FCU_DATA_DIR="$HOME/.free-computer-use" npx free-computer-use ui`.
+Close the dashboard browser before a host runs a task: two processes cannot use
+one browser profile at the same time.
+
+For other hosts, install the published package globally:
+
+```sh
+npm install --global free-computer-use@0.3.0
 ```
 
 Create a dedicated working directory for the MCP process and put provider
@@ -104,7 +124,7 @@ the pending action. To stop a running task, call `stop_task`.
 ## Validation status
 
 The local tests use the official TypeScript MCP client SDK. They cover bounded
-tool discovery, task execution against synthetic local pages, site and
+tool discovery, finding and replaying a saved procedure from a French request, task execution against synthetic local pages, site and
 sensitive-form approvals, refusal before the site receives a request, malformed
 URL rejection, and the modern `stdio` transport. A live UI check also connected
 the built CLI to MCP Inspector 2.8.0 over `stdio`, displayed the site's form

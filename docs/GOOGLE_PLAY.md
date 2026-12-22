@@ -23,7 +23,7 @@ What it will and will not do:
 ## 1. Practise on the local simulator
 
 The repository includes a small Play Console look-alike at
-`fixtures/playConsole.ts`. It is not Google software and does not copy Google's
+`src/demo/playConsole.ts`. It is not Google software and does not copy Google's
 markup. It reproduces the release flow, including bundle processing, review and
 the confirmation dialog. Add these to the address to change it:
 

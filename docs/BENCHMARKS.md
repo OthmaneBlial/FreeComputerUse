@@ -29,7 +29,7 @@ Public suite measured 2026-09-18T16:52:19.246Z using real deepseek-flash, Node v
 ## Procedures and token savings
 
 Measured on 25 October 2026 with Node v25.9.0, Playwright 1.63.0 and Chrome, on
-the local Play Console simulator (`fixtures/playConsole.ts`, not Google
+the local Play Console simulator (`src/demo/playConsole.ts`, not Google
 software). Run it with `npm run benchmark:procedures`. Each run of the script
 adds a trial to `artifacts/benchmark-procedures-<model>.json`:
 [DeepSeek](../artifacts/benchmark-procedures-deepseek-flash.json),

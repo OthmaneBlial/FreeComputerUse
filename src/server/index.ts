@@ -5,7 +5,7 @@ import { join,sep } from 'node:path';
 import { z } from 'zod';
 import { Agent,type AgentOptions } from '../agent/Agent.js';
 import { checkedHttpURL } from '../browser/Browser.js';
-import { TraceStore } from '../history/TraceStore.js';
+import { TraceStore,type Trace } from '../history/TraceStore.js';
 import { ProfileStore } from '../profile/ProfileStore.js';
 import { VariableResolver } from '../profile/VariableResolver.js';
 import { WorkflowEngine,ParameterSchema,type Parameter } from '../workflows/WorkflowEngine.js';
@@ -16,6 +16,7 @@ import { PROVIDER_IDS,PRESETS,ProviderIdSchema,providerStatuses } from '../llm/p
 import { secretStore } from '../profile/SecretStore.js';
 import { parseSteps } from '../teach/steps.js';
 import type { Recording } from '../teach/Recorder.js';
+import { toPlaywright } from '../workflows/playwright.js';
 
 const browserURL=z.url().refine(value=>{try{checkedHttpURL(value);return true;}catch{return false;}},'Only HTTP(S) destinations without embedded credentials are supported');
 const SitePermission=z.object({origin:z.url().refine(value=>{const url=new URL(value);return url.origin===value&&!url.username&&!url.password;},'Expected a canonical site origin')}).strict();
@@ -41,7 +42,8 @@ async function body(req:IncomingMessage):Promise<unknown>{
   try{return JSON.parse(new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(Buffer.concat(chunks,bytes)));}catch{throw new Error('Invalid JSON request');}
 }
 const same=(a:string,b:string)=>{const aa=Buffer.from(a),bb=Buffer.from(b);return aa.length===bb.length&&timingSafeEqual(aa,bb);};
-export async function startServer(options:{port?:number;headed?:boolean;quiet?:boolean;provider?:LLMProvider}={}){
+/** `firstRun` replays one saved procedure when the dashboard first connects, for the demo. */
+export async function startServer(options:{port?:number;headed?:boolean;quiet?:boolean;provider?:LLMProvider;firstRun?:{id:string;values:Record<string,string>;done:(trace:Trace)=>void}}={}){
   const config=runtimeConfig();ensureDataDirectory(config.dataDir);
   const store=new TraceStore(join(config.dataDir,'history.sqlite')),profiles=new ProfileStore(join(config.dataDir,'profile.json'));
   const secret=randomBytes(32).toString('hex');let agent:Agent|undefined,pending:Promise<unknown>|undefined;
@@ -68,6 +70,12 @@ export async function startServer(options:{port?:number;headed?:boolean;quiet?:b
   };
   const begin=(running:Agent,task:Promise<unknown>)=>{pending=task.catch(error=>running.event('ERROR',error instanceof Error?error.message:'Task failed')).finally(()=>{pending=undefined;});};
   const idle=()=>{if(agent?.active||pending)throw new Error('A task is already running');if(agent?.recorder.active)throw new Error('Finish teaching first');};
+  const startProcedure=async(input:unknown)=>{
+    const request=ProcedureRun.parse(input),workflow=procedures.get(request.id);if(!workflow)throw new Error('Procedure not found');
+    const running=await ready(await runOptions(request,request.url??procedures.startUrl(workflow))),task=running.runProcedure(request.id,request.values,request.url);
+    begin(running,task);return{task};
+  };
+  let firstRun=options.firstRun;
   const server=createServer(async(req,res)=>{
     res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Cache-Control','no-store');
     res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
@@ -95,7 +103,9 @@ export async function startServer(options:{port?:number;headed?:boolean;quiet?:b
           pointer:agent?.browser.interaction.snapshot(),browserUrl:agent?.browser.page?redactLocal(agent.browser.page.url()):undefined,events:agent?.events.map(event=>redactLocalData(event))??[],model:options.provider?.name??config.provider?.name??'Local workflows only',configured:!!(options.provider??config.provider),limits:config.budget.limits,history:store.history(12).map(row=>redactLocalData(row)),workflows:procedures.list()});return;
       }
       if(req.method==='GET'&&path==='/api/events'){
-        res.writeHead(200,{'Content-Type':'text/event-stream','Connection':'keep-alive'});res.write(': connected\n\n');listeners.add(res);req.on('close',()=>listeners.delete(res));return;
+        res.writeHead(200,{'Content-Type':'text/event-stream','Connection':'keep-alive'});res.write(': connected\n\n');listeners.add(res);req.on('close',()=>listeners.delete(res));
+        if(firstRun){const {done,...request}=firstRun;firstRun=undefined;void startProcedure(request).then(({task})=>task).then(done,error=>console.error(error instanceof Error?error.message:'The first run failed'));}
+        return;
       }
       if(req.method==='GET'&&path==='/api/preview'){
         if(!agent?.browser.page||agent.browser.page.isClosed()){res.writeHead(204);res.end();return;}
@@ -149,8 +159,8 @@ export async function startServer(options:{port?:number;headed?:boolean;quiet?:b
         send(200,{procedure:workflow,runs:procedures.runs(id),summary:procedures.summary(id)});return;
       }
       if(req.method==='GET'&&path==='/api/procedure/export'){
-        const id=z.string().min(1).max(40).parse(new URL(req.url??'/',origin).searchParams.get('id')),exported=procedures.export(id);
-        res.writeHead(200,{'Content-Type':'application/json','Content-Disposition':`attachment; filename="${exported.procedure.name.replace(/[^\w-]+/g,'-').slice(0,60)||'procedure'}.fcu.json"`});res.end(JSON.stringify(exported,null,2));return;
+        const id=z.string().min(1).max(40).parse(new URL(req.url??'/',origin).searchParams.get('id')),exported=procedures.export(id),script=new URL(req.url??'/',origin).searchParams.get('format')==='playwright';
+        res.writeHead(200,{'Content-Type':script?'text/javascript':'application/json','Content-Disposition':`attachment; filename="${exported.procedure.name.replace(/[^\w-]+/g,'-').slice(0,60)||'procedure'}.${script?'mjs':'fcu.json'}"`});res.end(script?toPlaywright(exported):JSON.stringify(exported,null,2));return;
       }
       if(req.method==='POST'&&path==='/api/procedures/find'){
         const input=z.object({goal:TaskGoalSchema,url:browserURL.optional()}).strict().parse(await body(req));
@@ -158,9 +168,7 @@ export async function startServer(options:{port?:number;headed?:boolean;quiet?:b
       }
       if(req.method==='POST'&&path==='/api/procedures/run'){
         idle();
-        const request=ProcedureRun.parse(await body(req)),workflow=procedures.get(request.id);if(!workflow)throw new Error('Procedure not found');
-        const running=await ready(await runOptions(request,request.url??procedures.startUrl(workflow)));
-        begin(running,running.runProcedure(request.id,request.values,request.url));
+        await startProcedure(await body(req));
         send(202,{started:true});return;
       }
       if(req.method==='POST'&&path==='/api/teach/start'){

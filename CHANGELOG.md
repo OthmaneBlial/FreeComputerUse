@@ -1,6 +1,19 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 - 2026-12-22
+
+### Try it and connect it
+
+- `npx free-computer-use demo` opens the dashboard and replays a ready-made
+  procedure on a bundled local simulator, with no model key, clone or `.env`.
+  Its data lives in a temporary folder that is deleted when the demo stops.
+- MCP: `list_procedures` finds saved procedures and reads parameter values from
+  a request; `run_procedure` replays one. The person sees the values with each
+  approval. Procedures with secret parameters are refused over MCP.
+- `agent procedures export <id> --playwright` and the dashboard's **Playwright
+  script** link write a procedure as a standalone script. Values are asked for
+  at run time, and steps that may send or publish something ask in the terminal.
+- The package also installs a `free-computer-use` command, the same as `agent`.
 
 ### Providers
 

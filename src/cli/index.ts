@@ -10,6 +10,7 @@ import { ProfileStore } from '../profile/ProfileStore.js';
 import { VariableResolver } from '../profile/VariableResolver.js';
 import { WorkflowEngine,type Parameter } from '../workflows/WorkflowEngine.js';
 import { parseSteps } from '../teach/steps.js';
+import { toPlaywright } from '../workflows/playwright.js';
 import { Browser } from '../browser/Browser.js';
 import { Observer } from '../browser/Observer.js';
 import { PRESETS,PROVIDER_IDS,ProviderIdSchema,providerStatuses } from '../llm/providers.js';
@@ -153,8 +154,8 @@ procedures.command('rename <id> <name>').action((id:string,name:string)=>withPro
 procedures.command('duplicate <id>').action((id:string)=>withProcedures(engine=>console.log(`Copied to ${engine.duplicate(id).id}.`)));
 procedures.command('delete <id>').action((id:string)=>withProcedures(engine=>{if(!engine.remove(id))throw new Error('Procedure not found');console.log('Deleted the procedure and its run history.');}));
 procedures.command('restore <id> <version>').description('Bring back the steps of an earlier version as a new version').action((id:string,version:string)=>withProcedures(engine=>console.log(`Now at version ${engine.restore(id,z.coerce.number().int().min(1).parse(version)).version}.`)));
-procedures.command('export <id>').description('Write a portable copy without run history or values').option('--out <file>','Output file').action(async(id:string,options:{out?:string})=>{
-  const data=JSON.stringify(withProcedures(engine=>engine.export(id)),null,2);if(options.out){await writeFile(resolve(options.out),data+'\n');console.log(`Exported to ${resolve(options.out)}.`);}else console.log(data);
+procedures.command('export <id>').description('Write a portable copy without run history or values').option('--out <file>','Output file').option('--playwright','Write a standalone Playwright script instead of JSON').action(async(id:string,options:{out?:string;playwright?:boolean})=>{
+  const exported=withProcedures(engine=>engine.export(id)),data=options.playwright?toPlaywright(exported):JSON.stringify(exported,null,2);if(options.out){await writeFile(resolve(options.out),data+'\n');console.log(`Exported to ${resolve(options.out)}.`);}else console.log(data);
 });
 procedures.command('import <file>').action(async(file:string)=>{const data=JSON.parse(await readFile(resolve(file),'utf8'));const saved=withProcedures(engine=>engine.import(data));console.log(`Imported ${saved.id} “${saved.name}”.`);});
 program.command('workflows').option('--show <id>','Show a learned semantic workflow').action(options=>{const config=runtimeConfig();ensureDataDirectory(config.dataDir);const store=new TraceStore(join(config.dataDir,'history.sqlite'));try{const workflows=new WorkflowEngine(store);console.log(JSON.stringify(options.show?workflows.get(options.show)??'Not found':workflows.list(),null,2));}finally{store.close();}});
@@ -190,6 +191,10 @@ providers.command('set-key <provider>').description('Store an API key from stdin
 providers.command('delete-key <provider>').action((id:string)=>{const config=runtimeConfig();secretStore(config.dataDir).delete(ProviderIdSchema.parse(id));console.log('Deleted the stored key, if any.');});
 program.command('ui').option('--port <n>','Loopback web UI port','4318').option('--headed','Show Chromium alongside preview').action(async options=>{
   const {startServer}=await import('../server/index.js');await startServer({port:z.coerce.number().int().min(0).max(65535).parse(options.port),headed:!!options.headed});
+});
+program.command('demo').description('Replay a ready-made procedure on a local simulator, with no model key').option('--port <n>','Loopback dashboard port; a free one by default','0').option('--no-open','Print the dashboard address without opening it').action(async(options:{port:string;open:boolean})=>{
+  const {startDemo}=await import('../demo/index.js');const demo=await startDemo({port:z.coerce.number().int().min(0).max(65535).parse(options.port),open:options.open});
+  const shutdown=()=>void demo.close().then(()=>process.exit(),()=>process.exit(1));process.once('SIGINT',shutdown);process.once('SIGTERM',shutdown);
 });
 program.command('mcp').description('Start the local MCP server over stdio').action(async()=>{
   const {serveStdio}=await import('@modelcontextprotocol/server/stdio');

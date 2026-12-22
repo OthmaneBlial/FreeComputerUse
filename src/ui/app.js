@@ -195,7 +195,7 @@ function renderProcedures(){
     button('Run',async()=>openRun({id:flow.id,name:flow.name,parameters:flow.parameters}));
     button('View / edit',async()=>openProcedure(flow.id));
     button('Duplicate',async()=>{await api('procedures/duplicate',{id:flow.id});await refresh();renderProcedures();});
-    const exported=document.createElement('a');exported.href='/api/procedure/export?id='+encodeURIComponent(flow.id);exported.textContent='Export';exported.className='button-link';tools.append(exported);
+    for(const [label,query] of [['Export',''],['Playwright script','&format=playwright']]){const exported=document.createElement('a');exported.href='/api/procedure/export?id='+encodeURIComponent(flow.id)+query;exported.textContent=label;exported.className='button-link';tools.append(exported);}
     const remove=button('Delete',async()=>{if(remove.dataset.armed!=='1'){remove.dataset.armed='1';remove.textContent='Confirm delete';return;}await api('procedures/delete',{id:flow.id});await refresh();renderProcedures();});
     row.append(title,meta,tools);list.append(row);
   }

@@ -66,6 +66,7 @@ with `claude auth login` or `codex login` and set `LLM_PROVIDER` to
 | One task in the terminal | `agent run "Find the pricing page" https://example.com --headed` |
 | Saved procedures | `agent procedures`, `agent procedures run "<request>"` |
 | Teach a procedure | `agent procedures teach <url> --name "..."` |
+| Demo on a local simulator, no key | `npx free-computer-use demo` (`--port 5000`, `--no-open`) |
 | MCP server for an MCP host | `agent mcp` |
 | Check the setup | `agent doctor`, then `agent doctor --api` for one real provider request |
 

@@ -58,7 +58,7 @@ try{
   await replay('9. English again','English',22,'2.2');
   await writeFile(join(folder,'procedure-final.json'),JSON.stringify(engine.export(saved.id),null,2));
 }finally{
-  const config=runtimeConfig(),report={date:new Date().toISOString(),provider:config.provider?.name,simulator:'fixtures/playConsole.ts (local, not Google software)',rows};
+  const config=runtimeConfig(),report={date:new Date().toISOString(),provider:config.provider?.name,simulator:'src/demo/playConsole.ts (local, not Google software)',rows};
   // One file per model; each run adds a trial, so the spread across trials stays visible.
   const path=`artifacts/benchmark-procedures-${(config.provider?.name??'none').replace(/[^\w.-]/g,'-')}.json`;
   const trials=await readFile(path,'utf8').then(text=>(JSON.parse(text) as {trials:unknown[]}).trials,()=>[]);

@@ -19,8 +19,11 @@
 
 **Teach it once. Replay it without the model.** FreeComputerUse is an open-source browser agent that runs Playwright on your machine. Give it a goal with the model you choose, or show it a task once. It saves the steps as a procedure, replays them locally with zero model calls, asks the model only to repair what changed, and stops for your approval before anything is submitted.
 
-> [!NOTE]
-> Procedures, teach mode and smart replay are on `main` and not yet in the npm release `0.2.23`. [Run from source](#from-source-with-procedures) to use them.
+```bash
+npx free-computer-use demo
+```
+
+The demo needs Node.js 22.13+ and Google Chrome. It replays a saved procedure on a local simulator with no model key.
 
 ## Watch it work
 
@@ -36,7 +39,7 @@ An open-ended task planned by a model: DeepSeek Flash investigates a synthetic A
 
 Requires Node.js 22.13+, npm and an installed browser. These commands use system Chrome and do not download a separate browser.
 
-### From source, with procedures
+### From source
 
 ```bash
 git clone https://github.com/OthmaneBlial/FreeComputerUse.git
@@ -55,10 +58,10 @@ npm run dev
 
 Open **http://127.0.0.1:4318**. To try procedures without a model, follow the [Google Play walkthrough](docs/GOOGLE_PLAY.md) on the local simulator.
 
-### npm release, without procedures
+### From npm
 
 ```bash
-npm install --global free-computer-use@0.2.23
+npm install --global free-computer-use@0.3.0
 FCU_BROWSER_CHANNEL=chrome agent doctor
 FCU_BROWSER_CHANNEL=chrome agent ui
 ```
@@ -134,7 +137,7 @@ Use an API key or a signed-in provider CLI. API usage and consumer subscriptions
 
 ## Use with an MCP host
 
-Run `agent mcp` to expose four bounded tools over local `stdio`: start, inspect, follow, and stop a browser task. `follow` returns completion checks. Site and sensitive-action approvals still need a human response in a host that supports form elicitation. No HTTP endpoint is opened. See [MCP setup and limits](docs/MCP.md).
+Run `agent mcp` to expose six bounded tools over local `stdio`: list and run saved procedures, and start, inspect, follow and stop a browser task. `follow` returns completion checks. Site and sensitive-action approvals still need a human response in a host that supports form elicitation. No HTTP endpoint is opened. See [MCP setup and limits](docs/MCP.md).
 
 ## Privacy and security
 

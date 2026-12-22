@@ -148,9 +148,28 @@ what is on the page. A recorded demonstration is not a standing approval.
 | Duplicate | Duplicate | `agent procedures duplicate <id>` |
 | Restore an older version | View / edit → Restore | `agent procedures restore <id> <version>` |
 | Export, import | Export, Import a procedure… | `agent procedures export <id> --out p.json`, `agent procedures import p.json` |
+| Playwright script | Playwright script | `agent procedures export <id> --playwright --out release.mjs` |
 | Delete | Delete → Confirm delete | `agent procedures delete <id>` |
 
 An export contains the steps, parameter names, checks and alternatives. It
 never contains parameter values, file paths, run history or keys. Procedures
 are stored in `<FCU_DATA_DIR>/history.sqlite` and survive restarts. Each keeps
 up to ten previous versions.
+
+## Export to Playwright
+
+The Playwright script runs without FreeComputerUse:
+
+```sh
+agent procedures export <id> --playwright --out release.mjs
+npm install playwright
+node release.mjs --app "Snake Arena" --bundle ./app-1.5.aab --version 1.5 --notes "Fixes"
+```
+
+It opens installed Chrome, tries each step's alternative names, checks the same
+success texts, and asks in the terminal before steps that may send, publish, pay
+or delete something. It also asks before a control whose name it cannot tell.
+Secret values come from environment variables. The script has no repair, no
+site-access approvals and no network guard, and it does not reuse your
+FreeComputerUse sign-ins. Checks that only the agent can make are listed as "Not
+checked by this script".
