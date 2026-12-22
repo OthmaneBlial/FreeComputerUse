@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.3.1 - 2026-12-22
+
 - New identity: a new logo, palette and typeface across the dashboard, the
   exported report, the website and the practice site. Red marks what you do,
   blue what the machine repeats.

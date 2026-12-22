@@ -51,7 +51,7 @@ one browser profile at the same time.
 For other hosts, install the published package globally:
 
 ```sh
-npm install --global free-computer-use@0.3.0
+npm install --global free-computer-use@0.3.1
 ```
 
 Create a dedicated working directory for the MCP process and put provider

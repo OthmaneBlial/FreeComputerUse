@@ -1,6 +1,6 @@
 {
   "name": "free-computer-use",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Teach a browser task once and replay it without the model. Local-first browser agent with Playwright, MCP and human approvals.",
   "homepage": "https://othmaneblial.github.io/FreeComputerUse/",
   "repository": {

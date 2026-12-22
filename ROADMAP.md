@@ -1,6 +1,6 @@
 # FreeComputerUse — roadmap de publication
 
-**État actualisé le 22 décembre 2026. Les 25 jalons initiaux sont terminés ; la maintenance continue. `v0.3.0` est la dernière release sur GitHub et npm.** GitHub Actions reste désactivé à la demande du propriétaire. Consultez le [changelog](CHANGELOG.md), la [validation locale](docs/LOCAL_VALIDATION.md) et la [matrice de support](docs/SUPPORT_MATRIX.md) pour les preuves et limites.
+**État actualisé le 22 décembre 2026. Les 25 jalons initiaux sont terminés ; la maintenance continue. `v0.3.1` est la dernière release sur GitHub et npm.** GitHub Actions reste désactivé à la demande du propriétaire. Consultez le [changelog](CHANGELOG.md), la [validation locale](docs/LOCAL_VALIDATION.md) et la [matrice de support](docs/SUPPORT_MATRIX.md) pour les preuves et limites.
 
 ## Résumé de l’audit
 
@@ -8,12 +8,12 @@ FreeComputerUse est un agent d’automatisation de navigateur local. Il observe 
 
 ### État vérifié
 
-- `package.json` déclare la dernière version publiée `0.3.0`, Node `>=22.13.0`, l’exécutable `agent`, l’entrée de bibliothèque et les fichiers npm.
+- `package.json` déclare la dernière version publiée `0.3.1`, Node `>=22.13.0`, l’exécutable `agent`, l’entrée de bibliothèque et les fichiers npm.
 - Le tag `v0.2.22` sur le commit validé `96a7084` passe `FCU_BROWSER_CHANNEL=chrome npm run validate` avec **186/186 tests**. La validation macOS `26.6`, Node `25.9.0`, Chrome `154.0.8037.57` comprend les builds, le scan historique et `npm audit` sans vulnérabilité. Le scan par motifs ne constitue pas un audit de sécurité complet. Environnement et détails : `docs/LOCAL_VALIDATION.md` et `docs/SUPPORT_MATRIX.md`.
 - Le dernier commit de release sur `main`, `dc8416b`, masque aussi les paramètres URL `state`, `nonce`, `csrf`, `xsrf` et `sid` avant l’enregistrement des traces, l’affichage de l’historique ou la transmission du contexte au fournisseur. La validation complète passe **196/196 tests**, builds, scan historique et `npm audit` sans vulnérabilité.
 - `docs/BENCHMARKS.md` rapporte un essai daté du 18 septembre : 14/14 tâches publiques et leurs répétitions compatibles réussies dans cet essai, avec DeepSeek, une seule mesure par cas et des limites explicitement documentées. Le même document rapporte des résultats variables sur les tâches complexes et un audit GitHub Playwright non réussi. Cela ne prouve pas une réussite générale sur le Web.
 - Le README décrit les routes de modèles visibles dans la [matrice de compatibilité](docs/SUPPORT_MATRIX.md), qui distingue tests locaux et résultats live : DeepSeek et Codex CLI ont chacun une preuve datée ; les autres fournisseurs restent à vérifier séparément.
-- Les [notes de release 0.3.0](release-notes/0.3.0.md) décrivent la version et l’installation. Les preuves de publication et de validation sont dans `docs/LOCAL_VALIDATION.md` et `docs/SUPPORT_MATRIX.md`.
+- Les [notes de release 0.3.1](release-notes/0.3.1.md) décrivent la version et l’installation. Les preuves de publication et de validation sont dans `docs/LOCAL_VALIDATION.md` et `docs/SUPPORT_MATRIX.md`.
 - Le dépôt ne contient pas de workflow GitHub Actions. `docs/LOCAL_VALIDATION.md` indique que sa suppression était demandée par le propriétaire et interdit de réactiver ou déclencher les validations GitHub. Cette contrainte doit être respectée tant qu’elle n’est pas modifiée explicitement.
 - Le problème initial de source de vérité Pages est corrigé : `scripts/build-lab.ts` génère sous `docs/lab/` et conserve `docs/index.html`. Deux builds successifs ont produit la même empreinte SHA-256 de l’arbre `docs/lab` (`0e1d8f23a81f51c3168aeb6b7047c94e9d1652ff1084081641adc7e9bcf7c2e6`) ; l’empreinte de la vitrine est restée identique (`58afba3d51f7273cf534f57147b1bb839ba9bdc450f8befbf0d647155b02c96c`). Le test de génération dédié et le build public passent.
 - `assets/readme/product-demo.mp4` montre le lancement local du paquet publié, l’approbation du site et le résultat vérifié ; `assets/readme/product-demo-portrait.mp4` est une courte version verticale. Les anciennes vidéos restent des démonstrations distinctes.
