@@ -14,8 +14,7 @@ Nothing here has been posted. Every draft uses only results recorded in this rep
 
 ## Before you post anything
 
-- [x] **Publish to npm.** Done on 22 December 2026: `npx free-computer-use demo` runs 0.3.0.
-- [ ] **Decide on 0.3.1.** The 0.3.0 package was built before the new logo and colours, and before the fix for a false navigation error in Teach mode. The film shows the new look. Publish 0.3.1 before Show HN so that the demo matches it.
+- [x] **Publish to npm.** Done on 22 December 2026: `npx free-computer-use demo` runs 0.3.1, with the same look as the film.
 - [x] Run `npx free-computer-use demo` from an empty folder. Repeat this after every release.
 - [ ] Try the demo on one other computer, ideally Linux or Windows. Neither has been tested.
 
