@@ -141,7 +141,7 @@ what is on the page. A recorded demonstration is not a standing approval.
 
 | Task | Dashboard | Terminal |
 | --- | --- | --- |
-| List with success rate | Procedures | `agent procedures` |
+| List with success rate | Procedures | `agent procedures` or `agent procedures --json` for scripts (parameter names and kinds only) |
 | Steps, versions, runs | View / edit | `agent procedures show <id>` |
 | Edit steps or parameters | View / edit → Save as a new version | `procedures update` via the dashboard |
 | Rename | Edit the `name` field | `agent procedures rename <id> "New name"` |

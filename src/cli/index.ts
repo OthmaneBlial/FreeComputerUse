@@ -106,8 +106,17 @@ const collect=(value:string,old:string[])=>[...old,value];
 const pairs=(items:string[])=>Object.fromEntries(items.map(item=>{const at=item.indexOf('=');if(at<1)throw new Error(`Use name=value, not ${item}`);return[item.slice(0,at),item.slice(at+1)];}));
 function withProcedures<T>(work:(engine:WorkflowEngine)=>T):T{const config=runtimeConfig();ensureDataDirectory(config.dataDir);const store=new TraceStore(join(config.dataDir,'history.sqlite'));try{return work(new WorkflowEngine(store));}finally{store.close();}}
 const procedures=program.command('procedures').description('Saved procedures: list, find, run, teach, write, edit, export and import');
-procedures.action(()=>withProcedures(engine=>{
-  const list=engine.list();if(!list.length)console.log('No procedures yet. Teach one with `agent procedures teach <url> --name "…"`.');
+procedures.option('--json','List saved procedures as JSON').action((options:{json?:boolean})=>withProcedures(engine=>{
+  const list=engine.list();
+  if(options.json){
+    const rows=list.map(({id,name,domain,source,version,steps,runs,completed,successRate,parameters})=>({
+      id,name,domain,source,version,steps,runs,completed,successRate,parameters:parameters.map(({name,kind})=>({name,kind}))
+    }));
+    const resolver=new VariableResolver();
+    console.log(JSON.stringify(rows,(_,value)=>typeof value==='string'?resolver.redact(value):value,2));
+    return;
+  }
+  if(!list.length)console.log('No procedures yet. Teach one with `agent procedures teach <url> --name "…"`.');
   for(const item of list)console.log(`${item.id}  ${item.name}\n    ${item.domain} · ${item.source} · v${item.version} · ${item.steps} steps · ${item.runs?`${item.completed}/${item.runs} runs succeeded`:'not run yet'}${item.parameters.length?' · asks for '+item.parameters.map(param=>param.name).join(', '):''}`);
 }));
 procedures.command('show <id>').description('Show steps, parameters, versions and recent runs').action((id:string)=>withProcedures(engine=>{const workflow=engine.get(id);if(!workflow)throw new Error('Procedure not found');console.log(JSON.stringify({...workflow,summary:engine.summary(id),runs:engine.runs(id)},null,2));}));

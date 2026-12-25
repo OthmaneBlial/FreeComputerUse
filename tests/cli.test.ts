@@ -1,12 +1,13 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {spawn} from 'node:child_process';
+import {execFileSync,spawn} from 'node:child_process';
 import {createServer} from 'node:http';
 import {chmod,mkdtemp,readFile,rm,stat,symlink,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {pathToFileURL} from 'node:url';
 import {TraceStore,type Trace} from '../src/history/TraceStore.js';
+import {WorkflowEngine} from '../src/workflows/WorkflowEngine.js';
 
 test('CLI version matches the package manifest',{timeout:10000},async()=>{
   const manifest=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8')) as {version:string};
@@ -95,4 +96,28 @@ test('doctor keeps network checks opt-in and reports safe API failures',{timeout
     await new Promise<void>(resolve=>server.close(()=>resolve()));
     await rm(directory,{recursive:true,force:true});
   }
+});
+
+test('procedures --json lists only parameter names and kinds and handles an empty store',{timeout:20000},async()=>{
+  const directory=await mkdtemp(join(tmpdir(),'fcu-procedures-'));
+  const list=(...args:string[])=>execFileSync(process.execPath,['--import','tsx','src/cli/index.ts','procedures',...args],
+    {encoding:'utf8',env:{...process.env,FCU_DATA_DIR:directory,LLM_API_KEY:''}});
+  try{
+    assert.deepEqual(JSON.parse(list('--json')),[]);
+    assert.match(list(),/^No procedures yet\./);
+    const store=new TraceStore(join(directory,'history.sqlite'));
+    const value='private-fixture-value';
+    let id:string;
+    try{
+      id=new WorkflowEngine(store).create({name:'Submit form https://example.test/?token=fixture-secret" next',startUrl:'https://example.test/',intent:value,
+        parameters:[{name:'token',kind:'secret',description:value}],
+        plan:{goal:'Submit',steps:['Submit'],actions:[{type:'click',target:{role:'button',name:'Submit'}}],
+          completion:[{type:'text_exists',value:'Done'}],continue:false}},'taught').id;
+    }finally{store.close();}
+    const raw=list('--json'),items=JSON.parse(raw);
+    assert.equal(items.length,1);assert.equal(items[0].id,id);
+    assert.deepEqual(items[0].parameters,[{name:'token',kind:'secret'}]);
+    assert(!raw.includes(value));assert(!raw.includes('fixture-secret'));
+    assert.match(list(),/Submit form[\s\S]*asks for token/);
+  }finally{await rm(directory,{recursive:true,force:true});}
 });
